@@ -1,0 +1,3133 @@
+{
+ "meta": {
+  "lastUpdated": "2026-11-29",
+  "nextCheck": "2026-12-03",
+  "cadence": "Monthly, in the first week of each month",
+  "version": 3,
+  "photos": [
+   {
+    "file": "img/racks.webp",
+    "title": "BalticServers data center",
+    "author": "BalticServers.com",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
+   },
+   {
+    "file": "img/tower.webp",
+    "title": "Electrical Transmission Tower, Norris, Tennessee",
+    "author": "David Ratledge",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Electrical_Transmission_Tower_-_Norris,_Tennessee_-_March_8,_2015.jpg"
+   },
+   {
+    "file": "img/gasplant.webp",
+    "title": "Minooka Combined Cycle Power Plant, Minooka, Illinois (cropped)",
+    "author": "Ken Lund",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Minooka_Combined_Cycle_Power_Plant,_Minooka,_Illinois_(9181545544).jpg"
+   }
+  ]
+ },
+ "changelog": [
+  {
+   "date": "2026-11-29",
+   "title": "More projects, including Florida and Kentucky",
+   "items": [
+    "Added 11 projects: three in Florida (Fort Meade, DeSoto County, and the rejected Project Tango), two in Kentucky (Meta Mason County, PowerHouse Louisville), and one each in Tennessee, Louisiana, Arkansas, Alabama, Virginia and South Carolina.",
+    "Added three power plant entries (Alabama and Tennessee solar for Meta; DeSoto County gas) and East Kentucky Power's large-load tariff.",
+    "Every state now has at least one tracked project.",
+    "Site redesigned as a single scrolling story with an interactive map, photo bands and a step-through chart of announced vs. built load."
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "title": "Site launched",
+   "items": [
+    "First edition: 13 states, 21 data center projects, 35 power plant entries, 16 large-load rate rules, 7 utility pipelines.",
+    "Every figure links to a numbered source. Where sources disagree, both numbers are shown.",
+    "Monthly check scheduled for the first week of each month."
+   ]
+  }
+ ],
+ "states": [
+  {
+   "code": "VA",
+   "name": "Virginia",
+   "regulator": "State Corporation Commission (SCC)",
+   "regUrl": "https://scc.virginia.gov/",
+   "utilities": [
+    "Dominion Energy Virginia",
+    "Appalachian Power (AEP)"
+   ],
+   "grid": "PJM",
+   "model": "standard",
+   "howDecided": "Dominion and Appalachian Power are regulated monopolies. The SCC, three judges elected by the legislature, approves rates, power plants and large-load rate classes. Virginia also belongs to PJM, a regional grid market that runs capacity auctions, so some data center costs reach bills through PJM rather than through state rate cases.",
+   "watch": "Dominion's GS-5 data center rate class takes effect January 1, 2027. Appalachian Power's rate case must be decided by January 15.",
+   "sources": [
+    "s21",
+    "s22",
+    "s28"
+   ]
+  },
+  {
+   "code": "NC",
+   "name": "North Carolina",
+   "regulator": "North Carolina Utilities Commission (NCUC)",
+   "regUrl": "https://www.ncuc.gov/",
+   "utilities": [
+    "Duke Energy Carolinas",
+    "Duke Energy Progress"
+   ],
+   "grid": "Duke balancing areas (SERC)",
+   "model": "standard",
+   "howDecided": "Duke Energy is a regulated monopoly. The NCUC, whose members are appointed by the governor and confirmed by the legislature, approves Duke's long-range 'Carbon Plan', power plant certificates and rates. Air permits for on-site generators come from the Department of Environmental Quality.",
+   "watch": "New large-load terms for data centers were settled in October 2026 and approved with Duke's rate orders in November 2026.",
+   "sources": [
+    "s30",
+    "s31",
+    "s33"
+   ]
+  },
+  {
+   "code": "SC",
+   "name": "South Carolina",
+   "regulator": "Public Service Commission of SC + Santee Cooper board",
+   "regUrl": "https://psc.sc.gov/",
+   "utilities": [
+    "Dominion Energy South Carolina",
+    "Duke Energy",
+    "Santee Cooper (state-owned)"
+   ],
+   "grid": "SERC",
+   "model": "different",
+   "modelNote": "Santee Cooper is owned by the state. Its own board sets its rates, not the PSC. The 2025 Energy Security Act (H.3309) let Santee Cooper partner with Dominion on a new gas plant at Canadys.",
+   "howDecided": "Investor-owned utilities (Dominion SC, Duke) answer to the PSC, whose members are elected by the legislature. Santee Cooper, the state-owned utility, sets its own rates through its board. That is how its experimental large-load rate was adopted.",
+   "watch": "Dominion SC's 2026 resource plan case; Santee Cooper's new long-range plan.",
+   "sources": [
+    "s38",
+    "s40",
+    "s42",
+    "s43"
+   ]
+  },
+  {
+   "code": "GA",
+   "name": "Georgia",
+   "regulator": "Georgia Public Service Commission (PSC)",
+   "regUrl": "https://psc.ga.gov/",
+   "utilities": [
+    "Georgia Power (Southern Co.)",
+    "Electric membership co-ops (EMCs)"
+   ],
+   "grid": "Southern Co. (SERC)",
+   "model": "standard",
+   "modelNote": "Co-ops (EMCs) and city utilities serve some data centers and are not rate-regulated by the PSC.",
+   "howDecided": "Georgia Power is a regulated monopoly. Its five commissioners are elected statewide. In December 2025 the PSC certified about 10 GW of new generation, mostly to serve data centers. Democrats won a 3–2 majority in November 2026; they take office January 1, 2027.",
+   "watch": "The new majority has said it will open an 'affordability' docket on how data center costs are shared.",
+   "sources": [
+    "s11",
+    "s2",
+    "s19"
+   ]
+  },
+  {
+   "code": "FL",
+   "name": "Florida",
+   "regulator": "Florida Public Service Commission (PSC)",
+   "regUrl": "https://www.floridapsc.com/",
+   "utilities": [
+    "Florida Power & Light (FPL)",
+    "Duke Energy Florida",
+    "Tampa Electric"
+   ],
+   "grid": "FRCC / SERC",
+   "model": "standard",
+   "howDecided": "Regulated monopolies. PSC commissioners are appointed by the governor. FPL's large-load tariffs (LLCS-1 and LLCS-2) took effect January 1, 2026. A 2026 law (SB 484) requires each large customer to bear its own full cost of service.",
+   "watch": "Palm Beach County paused data centers of 50 MW or more for a year after rejecting Project Tango. Fort Meade and DeSoto County proposals still need state and local permits. The PSC is reviewing FPL's compliance with SB 484.",
+   "sources": [
+    "s87",
+    "s88",
+    "s89",
+    "s116",
+    "s110"
+   ]
+  },
+  {
+   "code": "AL",
+   "name": "Alabama",
+   "regulator": "Alabama Public Service Commission (PSC)",
+   "regUrl": "https://psc.alabama.gov/",
+   "utilities": [
+    "Alabama Power (Southern Co.)",
+    "TVA (north Alabama)"
+   ],
+   "grid": "Southern Co. (SERC)",
+   "model": "standard",
+   "howDecided": "Alabama Power is a regulated monopoly overseen by an elected three-member PSC. A 2026 law (Act 2026-610) requires the PSC to vote on large data center contracts within 90 days. The full contracts are filed confidentially.",
+   "watch": "First contract votes under the new 90-day review rules.",
+   "sources": [
+    "s44",
+    "s47"
+   ]
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "regulator": "Mississippi Public Service Commission (PSC)",
+   "regUrl": "https://www.psc.ms.gov/",
+   "utilities": [
+    "Entergy Mississippi",
+    "Mississippi Power",
+    "TVA (north Mississippi)"
+   ],
+   "grid": "MISO / SERC",
+   "model": "different",
+   "modelNote": "A 2024 law (SB 2001) lets Entergy Mississippi build generation for qualifying large projects without advance PSC approval, and bars the PSC from changing those contract rates for the life of the contract.",
+   "howDecided": "The PSC has three elected commissioners. For large economic development projects, SB 2001 moved key decisions out of the normal approval process. Self-generating projects like xAI's Southaven plant are governed mainly by air permits from the Department of Environmental Quality.",
+   "watch": "Who pays for Entergy Mississippi's three new gas plants once Amazon's contracts end.",
+   "sources": [
+    "s48",
+    "s51"
+   ]
+  },
+  {
+   "code": "LA",
+   "name": "Louisiana",
+   "regulator": "Louisiana Public Service Commission (LPSC)",
+   "regUrl": "https://lpsc.louisiana.gov/",
+   "utilities": [
+    "Entergy Louisiana",
+    "Cleco",
+    "SWEPCO"
+   ],
+   "grid": "MISO",
+   "model": "different",
+   "modelNote": "The LPSC's 'Lightning Amendment' lets the commission fast-track large projects. Utilities do not have to prove a plan is the lowest-cost option.",
+   "howDecided": "Five elected commissioners approve utility plants and contracts. Meta's Hyperion campus was the first project fast-tracked under the Lightning Amendment (Docket U-37425, approved 4–1 in August 2025). A second Hyperion expansion (U-37882) is also on a fast-track schedule.",
+   "watch": "A ruling on Entergy's seven additional gas plants for Hyperion, and a court appeal over withheld Meta information.",
+   "sources": [
+    "s6",
+    "s3",
+    "s97"
+   ]
+  },
+  {
+   "code": "TN",
+   "name": "Tennessee",
+   "regulator": "TVA Board of Directors (federal)",
+   "regUrl": "https://www.tva.com/",
+   "utilities": [
+    "Tennessee Valley Authority (TVA)",
+    "Memphis Light, Gas & Water and ~150 local power companies"
+   ],
+   "grid": "TVA",
+   "model": "different",
+   "modelNote": "There is no state utility commission in charge here. TVA is a federal corporation that regulates itself. Its board sets wholesale rates and approves power plants. Local power companies such as MLGW deliver the power.",
+   "howDecided": "The TVA board approves new plants, large power contracts and rate structures. In August 2026 it created a data center rate with a Capacity Commitment Charge for new loads over 5 MW. Air permits for on-site turbines come from local health departments.",
+   "watch": "TVA's 2026 resource plan, which leans heavily on new gas plants.",
+   "sources": [
+    "s57",
+    "s58",
+    "s60"
+   ]
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky",
+   "regulator": "Kentucky Public Service Commission (PSC)",
+   "regUrl": "https://psc.ky.gov/",
+   "utilities": [
+    "LG&E and KU (PPL)",
+    "Kentucky Power (AEP)",
+    "TVA (west Kentucky)"
+   ],
+   "grid": "PJM / MISO / TVA",
+   "model": "standard",
+   "howDecided": "Three appointed commissioners approve plants and rates. In October 2025 the PSC approved two new 645 MW gas units, largely for prospective data centers (Case 2025-00045). One unit's cost recovery was tied to signed data center service agreements.",
+   "watch": "Whether data center contracts get signed: Meta's Mason County site (East Kentucky Power) and PowerHouse Louisville (LG&E). Several counties have adopted moratoriums.",
+   "sources": [
+    "s61",
+    "s62",
+    "s63",
+    "s120",
+    "s118"
+   ]
+  },
+  {
+   "code": "AR",
+   "name": "Arkansas",
+   "regulator": "Arkansas Public Service Commission (APSC)",
+   "regUrl": "https://apsc.arkansas.gov/",
+   "utilities": [
+    "Entergy Arkansas",
+    "SWEPCO",
+    "OG&E (west)"
+   ],
+   "grid": "MISO / SPP",
+   "model": "standard",
+   "howDecided": "Three appointed commissioners review plants and special contracts. Google's West Memphis deal runs through a special rates contract with Entergy Arkansas, and key terms are redacted.",
+   "watch": "Entergy Arkansas's rate case hearing (November 2026) and the Jefferson gas plant approval.",
+   "sources": [
+    "s64",
+    "s65",
+    "s67"
+   ]
+  },
+  {
+   "code": "TX",
+   "name": "Texas",
+   "regulator": "PUC of Texas + ERCOT + Legislature",
+   "regUrl": "https://www.puc.texas.gov/",
+   "utilities": [
+    "ERCOT grid: Oncor, AEP Texas, CenterPoint and others (wires only)",
+    "El Paso Electric (outside ERCOT)"
+   ],
+   "grid": "ERCOT (most of the state)",
+   "model": "different",
+   "modelNote": "Most of Texas runs on ERCOT, a competitive market with its own grid. Utilities there own wires, not power plants. Generators are built by private companies. The rules for data centers come mainly from the Legislature (SB 6, 2025) and PUC rulemakings, not from utility resource plans.",
+   "howDecided": "SB 6 told the PUC to set standards for large loads (75 MW and up), including study fees, financial security and curtailment in emergencies. The final rule came out September 18, 2026 (Project 58481). Many campuses build their own gas plants on-site, which need TCEQ air permits rather than utility approval. El Paso Electric is outside ERCOT and works like a traditional regulated utility.",
+   "watch": "Governor's August 2026 audit of the large-load queue; ERCOT's 'Batch Zero' interconnection studies.",
+   "sources": [
+    "s69",
+    "s70",
+    "s71"
+   ]
+  },
+  {
+   "code": "OK",
+   "name": "Oklahoma",
+   "regulator": "Oklahoma Corporation Commission (OCC)",
+   "regUrl": "https://oklahoma.gov/occ.html",
+   "utilities": [
+    "OG&E",
+    "Public Service Co. of Oklahoma (AEP)",
+    "Grand River Dam Authority (state-owned)"
+   ],
+   "grid": "SPP",
+   "model": "different",
+   "modelNote": "GRDA, which serves Google's Pryor campus, is a state-owned public power agency and is not rate-regulated by the OCC.",
+   "howDecided": "Three elected commissioners regulate OG&E and PSO. A 2026 law (HB 2992, the Data Center Consumer Ratepayer Protection Act) requires separate terms for large customers. The OCC approved PSO's large-load rate class (over 75 MW) on November 5, 2026. OG&E's tariff is pending.",
+   "watch": "OG&E's large-load tariff case; the OCC was set to take it up January 12.",
+   "sources": [
+    "s83",
+    "s84",
+    "s85"
+   ]
+  }
+ ],
+ "facilities": [
+  {
+   "id": "hyperion",
+   "name": "Hyperion",
+   "tenant": "Meta",
+   "state": "LA",
+   "place": "Richland Parish",
+   "stage": "construction",
+   "loadMW": 7000,
+   "loadNote": "Reported at roughly 7 GW after a 2026 expansion. Meta and Entergy have not confirmed a final peak load.",
+   "utility": "Entergy Louisiana",
+   "regulator": "Louisiana PSC",
+   "dockets": [
+    {
+     "label": "LPSC U-37425 (approved Aug 2025)",
+     "url": "https://lpsc.louisiana.gov/"
+    },
+    {
+     "label": "LPSC U-37882 (expansion, filed Mar 2026)",
+     "url": "https://investors.entergy.com/investors/regulatory-and-other-information-1/regulatory-and-other-information/default.aspx"
+    }
+   ],
+   "summary": "The South's largest single data center project. In August 2025 the LPSC approved three new gas plants (2.26 GW). In 2026 Entergy asked for seven more (5.28 GW, about $12.9 billion), on a fast-track schedule.",
+   "whoPays": "Meta signed a 15-year contract with minimum bills and a parent-company guarantee, and pledged to cover direct infrastructure costs. Critics note gas plants last 30+ years, and an LPSC consultant estimated one related purchase could add $8–13 a month to residential bills.",
+   "sources": [
+    "s1",
+    "s6",
+    "s7",
+    "s4",
+    "s5",
+    "s3",
+    "s9",
+    "s97"
+   ],
+   "lat": 32.43,
+   "lon": -91.75
+  },
+  {
+   "id": "xai-southaven",
+   "name": "Colossus 2 power plant & 'MACROHARDRR'",
+   "tenant": "xAI",
+   "state": "MS",
+   "place": "Southaven, DeSoto County (serving Memphis-area computing)",
+   "stage": "construction",
+   "loadMW": 2000,
+   "loadNote": "Mississippi says the project brings xAI to nearly 2 GW of computing power.",
+   "utility": "None for generation (self-supplied)",
+   "regulator": "MS Dept. of Environmental Quality (air permit)",
+   "dockets": [
+    {
+     "label": "MDEQ air permit, 41 turbines (Mar 2026)",
+     "url": "https://x.ai/memphis/updates"
+    }
+   ],
+   "summary": "xAI is building its own 1.2 GW gas plant in Southaven instead of buying power from a utility. It ran dozens of temporary mobile turbines while the permanent plant was permitted.",
+   "whoPays": "xAI pays for its own plant. Because no utility is involved, there is no rate case. The main public oversight is the air permit, which environmental groups have challenged.",
+   "sources": [
+    "s51",
+    "s52",
+    "s53",
+    "s104",
+    "s56"
+   ],
+   "lat": 34.97,
+   "lon": -90.0
+  },
+  {
+   "id": "aws-ms",
+   "name": "AWS Mississippi campuses",
+   "tenant": "Amazon Web Services",
+   "state": "MS",
+   "place": "Madison, Hinds & Warren counties",
+   "stage": "construction",
+   "loadMW": null,
+   "loadNote": "Load not disclosed. Amazon announced a $12 billion expansion in April 2026.",
+   "utility": "Entergy Mississippi",
+   "regulator": "Mississippi PSC (limited role under SB 2001)",
+   "dockets": [
+    {
+     "label": "Contract confidential under state law",
+     "url": "https://www.mississippifreepress.org/entergy-says-amazon-data-centers-will-help-mississippians-save-on-power-some-experts-fear-otherwise/"
+    }
+   ],
+   "summary": "Four campuses across three counties. Entergy Mississippi is building three gas plants (about 2,100 MW, $3.5 billion), and says AWS investment makes them possible.",
+   "whoPays": "Entergy says data centers pay for their power plus extra benefits for other customers ('Fair Share Plus'). The contract is confidential under state law, so the claim cannot be checked.",
+   "sources": [
+    "s48",
+    "s49",
+    "s50"
+   ],
+   "lat": 32.46,
+   "lon": -90.12
+  },
+  {
+   "id": "colossus-1",
+   "name": "Colossus 1",
+   "tenant": "xAI",
+   "state": "TN",
+   "place": "Memphis, Shelby County",
+   "stage": "operating",
+   "loadMW": 300,
+   "loadNote": "About 300 MW of grid power from TVA/MLGW after TVA approved an increase in February 2026, plus on-site turbines.",
+   "utility": "MLGW (TVA wholesale)",
+   "regulator": "TVA Board; Shelby County Health Dept. (air permit)",
+   "dockets": [
+    {
+     "label": "TVA board approval (Feb 2026)",
+     "url": "https://www.wsmv.com/2026/02/12/tva-approves-power-increase-xai/"
+    }
+   ],
+   "summary": "An operating AI supercomputer in a former factory. It started on unpermitted mobile gas turbines and later got grid power plus a local permit for 15 turbines through January 2027.",
+   "whoPays": "xAI pays TVA/MLGW rates for grid power and owns its turbines. TVA's newer data center rate does not apply retroactively to loads already contracted.",
+   "sources": [
+    "s54",
+    "s55",
+    "s103",
+    "s56"
+   ],
+   "lat": 35.07,
+   "lon": -90.16
+  },
+  {
+   "id": "openai-camellia",
+   "name": "Project Camellia",
+   "tenant": "OpenAI",
+   "state": "GA",
+   "place": "Effingham County, near Savannah",
+   "stage": "contracted",
+   "loadMW": 3200,
+   "loadNote": "3.2 GW contracted, delivered in phases from 2028 to 2032. OpenAI also offers up to 1 GW of flexible demand.",
+   "utility": "Georgia Power",
+   "regulator": "Georgia PSC",
+   "dockets": [
+    {
+     "label": "GA PSC contract approval (Aug 2026)",
+     "url": "https://ajc.com/business/2026/08/georgia-power-deal-to-power-openai-data-center-near-savannah-is-approved/"
+    }
+   ],
+   "summary": "A $20–30+ billion campus (reports vary). Its power contract is the seventh approved under Georgia's 2025 large-load rules.",
+   "whoPays": "OpenAI says it will pay the full cost of power and infrastructure. Georgia Power promised not to collect any shortfall from other customers if a data center leaves early. The public version of the contract is fully redacted.",
+   "sources": [
+    "s16",
+    "s17",
+    "s18"
+   ],
+   "lat": 32.37,
+   "lon": -81.3
+  },
+  {
+   "id": "qts-fayetteville",
+   "name": "QTS Fayetteville ('Project Excalibur')",
+   "tenant": "QTS (Blackstone); hyperscale tenants",
+   "state": "GA",
+   "place": "Fayetteville, Fayette County",
+   "stage": "operating",
+   "loadMW": 591,
+   "loadNote": "About 591 MW online per one tracker; another lists 500 MW. Reported as Georgia's largest operating campus.",
+   "utility": "Georgia Power",
+   "regulator": "Georgia PSC",
+   "dockets": [
+    {
+     "label": "Served under Georgia Power tariffs",
+     "url": "https://www.georgiapower.com/datacenters"
+    }
+   ],
+   "summary": "A 615-acre campus with its own Georgia Power substations.",
+   "whoPays": "Built before Georgia's 2025 large-load rules. Customers that contract after those rules took effect face 15-year terms and minimum bills.",
+   "sources": [
+    "s20"
+   ],
+   "lat": 33.45,
+   "lon": -84.45
+  },
+  {
+   "id": "meta-stanton",
+   "name": "Stanton Springs",
+   "tenant": "Meta",
+   "state": "GA",
+   "place": "Newton County",
+   "stage": "operating",
+   "loadMW": 384,
+   "loadNote": "About 384 MW operating per one tracker.",
+   "utility": "Walton EMC (co-op)",
+   "regulator": "Co-op board (not PSC rate-regulated)",
+   "dockets": [],
+   "summary": "An operating Meta campus served by an electric co-op rather than Georgia Power.",
+   "whoPays": "Co-op rates are set by the co-op's own board, so there is no PSC rate case.",
+   "sources": [
+    "s20"
+   ],
+   "lat": 33.62,
+   "lon": -83.73
+  },
+  {
+   "id": "project-marvel",
+   "name": "Project Marvel",
+   "tenant": "Not disclosed",
+   "state": "AL",
+   "place": "Bessemer, Jefferson County",
+   "stage": "announced",
+   "loadMW": null,
+   "loadNote": "Not disclosed. Reported to use 90 times the energy of all Bessemer homes combined.",
+   "utility": "Alabama Power",
+   "regulator": "Alabama PSC",
+   "dockets": [
+    {
+     "label": "APSC review under Act 2026-610",
+     "url": "https://abc3340.com/news/alabama-news/alabama-psc-adopts-new-review-rules-for-large-data-center-power-contracts"
+    }
+   ],
+   "summary": "A proposed $14 billion, 18-building campus on a nearly 700-acre wooded site. Officials signed nondisclosure agreements.",
+   "whoPays": "Alabama Power says data center customers pay the full cost to serve them. Under the 2026 rules, the contract and financial analysis go to the PSC confidentially.",
+   "sources": [
+    "s45",
+    "s44",
+    "s47"
+   ],
+   "lat": 33.4,
+   "lon": -86.95
+  },
+  {
+   "id": "aws-richmond",
+   "name": "Energy Way Tech Campus",
+   "tenant": "Amazon Web Services",
+   "state": "NC",
+   "place": "Hamlet, Richmond County",
+   "stage": "construction",
+   "loadMW": null,
+   "loadNote": "Load not disclosed. $10 billion investment.",
+   "utility": "Duke Energy Progress",
+   "regulator": "NCUC; NC DEQ (air permits)",
+   "dockets": [
+    {
+     "label": "NC DEQ air permits (Aug 2026)",
+     "url": "https://www.deq.nc.gov/news/press-releases/2026/08/28/ncdeqs-division-air-quality-requires-additional-monitoring-testing-final-air-quality-permits-amazon"
+    }
+   ],
+   "summary": "Next to Duke's 2,200 MW Smith gas complex. Duke got permits for 57 temporary 'bridge power' engines to run the campus until the grid connection is ready. They must be retired within a year of starting.",
+   "whoPays": "Will fall under Duke's new North Carolina data center terms. Environmental groups have challenged the temporary generators.",
+   "sources": [
+    "s35",
+    "s36",
+    "s37"
+   ],
+   "lat": 34.88,
+   "lon": -79.7
+  },
+  {
+   "id": "colleton-sc",
+   "name": "Colleton County data center",
+   "tenant": "Not disclosed",
+   "state": "SC",
+   "place": "Colleton County",
+   "stage": "announced",
+   "loadMW": 1000,
+   "loadNote": "Developer estimate of about 1,000 MW.",
+   "utility": "Santee Cooper / Dominion Energy SC",
+   "regulator": "SC PSC (Canadys plant); Santee Cooper board (rates)",
+   "dockets": [
+    {
+     "label": "SC PSC Canadys plant certificate (2026)",
+     "url": "https://www.industrialinfo.com/iirenergy/industry-news/article/south-carolina-regulators-give-green-light-to-2180-mw-gas-fired-power-plant--359297"
+    }
+   ],
+   "summary": "Proposed near the planned 2,180 MW Canadys gas plant. The developer's estimate would take nearly all of Santee Cooper's share of that plant.",
+   "whoPays": "Would fall under Santee Cooper's experimental large-load rate: a 15-year contract and higher charges at peak times.",
+   "sources": [
+    "s41",
+    "s40",
+    "s38"
+   ],
+   "lat": 32.9,
+   "lon": -80.6
+  },
+  {
+   "id": "pw-gateway",
+   "name": "Prince William Digital Gateway",
+   "tenant": "QTS & Compass (withdrawn)",
+   "state": "VA",
+   "place": "Prince William County",
+   "stage": "cancelled",
+   "loadMW": null,
+   "loadNote": "Once billed as the world's largest data center corridor.",
+   "utility": "Dominion Energy Virginia",
+   "regulator": "Local zoning; Virginia courts",
+   "dockets": [
+    {
+     "label": "County project page",
+     "url": "https://www.pwcva.gov/department/planning-office/pw-digital-gateway"
+    }
+   ],
+   "summary": "Approved in 2022, then voided by a court in 2025. The ruling was upheld on appeal in March 2026, and the developers withdrew in 2026.",
+   "whoPays": "Not applicable. An example of how a project can be in utility forecasts and still never get built.",
+   "sources": [
+    "s26",
+    "s27",
+    "s106"
+   ],
+   "lat": 38.8,
+   "lon": -77.56
+  },
+  {
+   "id": "dulles-south",
+   "name": "Dulles South (Prince William)",
+   "tenant": "Not disclosed",
+   "state": "VA",
+   "place": "Prince William County",
+   "stage": "cancelled",
+   "loadMW": null,
+   "loadNote": "",
+   "utility": "Dominion Energy Virginia",
+   "regulator": "Local zoning",
+   "dockets": [],
+   "summary": "A second large Prince William campus, rejected by county supervisors in July 2026.",
+   "whoPays": "Not applicable.",
+   "sources": [
+    "s27",
+    "s107"
+   ],
+   "lat": 38.92,
+   "lon": -77.48
+  },
+  {
+   "id": "stargate-abilene",
+   "name": "Stargate Abilene",
+   "tenant": "OpenAI / Oracle (built by Crusoe)",
+   "state": "TX",
+   "place": "Abilene, Taylor County",
+   "stage": "operating",
+   "loadMW": 1200,
+   "loadNote": "About 1.2 GW planned. Roughly 0.6–0.84 GW of IT load operating during 2026, depending on the source and date.",
+   "utility": "ERCOT grid + on-site gas",
+   "regulator": "PUC of Texas / ERCOT; TCEQ (air permit)",
+   "dockets": [
+    {
+     "label": "TCEQ permits for on-site turbines",
+     "url": "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-abilene"
+    }
+   ],
+   "summary": "Partly operating. About 360 MW of on-site gas turbines supplement a 200 MW grid substation.",
+   "whoPays": "Paid for privately. Under SB 6, large loads of 75 MW and up must post financial security and can be curtailed in grid emergencies.",
+   "sources": [
+    "s73",
+    "s74",
+    "s102"
+   ],
+   "lat": 32.5,
+   "lon": -99.75
+  },
+  {
+   "id": "stargate-frontier",
+   "name": "Stargate Frontier",
+   "tenant": "OpenAI (built by Vantage)",
+   "state": "TX",
+   "place": "Anson, Jones County",
+   "stage": "construction",
+   "loadMW": 1200,
+   "loadNote": "Reported as a 1.2 GW project. Construction began September 2025.",
+   "utility": "ERCOT grid",
+   "regulator": "PUC of Texas / ERCOT",
+   "dockets": [],
+   "summary": "OpenAI's second Texas Stargate campus, about 50 miles north of Abilene.",
+   "whoPays": "Paid for privately under ERCOT's large-load rules.",
+   "sources": [
+    "s105"
+   ],
+   "lat": 32.76,
+   "lon": -99.9
+  },
+  {
+   "id": "fermi",
+   "name": "HyperGrid (Project Matador)",
+   "tenant": "Fermi America (no tenant secured)",
+   "state": "TX",
+   "place": "Near Amarillo",
+   "stage": "announced",
+   "loadMW": 11000,
+   "loadNote": "Pitched at 11 GW, later 17 GW. One tracker reports construction largely stalled and no tenant secured as of 2026.",
+   "utility": "Self-supplied (off-grid gas, proposed nuclear)",
+   "regulator": "TCEQ (air permit); NRC (nuclear)",
+   "dockets": [
+    {
+     "label": "TCEQ preliminary approval, 6 GW gas",
+     "url": "https://www.datacenterdynamics.com/en/news/fermi-secures-preliminary-approval-for-6gw-of-natural-gas-generation-at-up-to-11gw-campus-in-amarillo-texas/"
+    }
+   ],
+   "summary": "A planned private 'energy campus' combining gas turbines, a gas plant and future nuclear reactors. Its headline numbers far exceed what is under construction.",
+   "whoPays": "Private developer. No utility ratepayers are involved unless it connects to the grid.",
+   "sources": [
+    "s75",
+    "s76"
+   ],
+   "lat": 35.33,
+   "lon": -101.6
+  },
+  {
+   "id": "google-tx",
+   "name": "Google Texas campuses",
+   "tenant": "Google",
+   "state": "TX",
+   "place": "Armstrong County & Haskell County (2 sites)",
+   "stage": "construction",
+   "loadMW": 1000,
+   "loadNote": "The Haskell co-located complex is described as '1 GW-plus'. Total load is not disclosed.",
+   "utility": "ERCOT grid + co-located generation",
+   "regulator": "PUC of Texas / ERCOT",
+   "dockets": [],
+   "summary": "Part of a $40 billion Texas investment through 2027. One Haskell site is paired with new solar and batteries (Intersect Power). The Armstrong site is tied to a new gas plant.",
+   "whoPays": "Google funds co-located generation. Grid-connected portions fall under SB 6 rules.",
+   "sources": [
+    "s79",
+    "s80",
+    "s81"
+   ],
+   "lat": 33.16,
+   "lon": -99.73
+  },
+  {
+   "id": "meta-elpaso",
+   "name": "Meta El Paso",
+   "tenant": "Meta",
+   "state": "TX",
+   "place": "El Paso",
+   "stage": "construction",
+   "loadMW": 1000,
+   "loadNote": "Grown to 1 GW, which made El Paso Electric amend its filing.",
+   "utility": "El Paso Electric (outside ERCOT)",
+   "regulator": "PUC of Texas",
+   "dockets": [
+    {
+     "label": "PUCT McCloud Generation case (pending)",
+     "url": "https://www.texastribune.org/2026/01/26/texas-el-paso-meta-data-center-natural-gas-power-plant/"
+    }
+   ],
+   "summary": "El Paso Electric wants to build a 366 MW plant of 813 modular gas generators that would power only Meta for a five-year 'bridge' period starting in 2027.",
+   "whoPays": "Judges recommended approval only if ratepayers will not pay. They found the utility did not adequately consider alternatives. Long-term cost recovery was left to future cases.",
+   "sources": [
+    "s77",
+    "s78"
+   ],
+   "lat": 31.85,
+   "lon": -106.45
+  },
+  {
+   "id": "google-ok",
+   "name": "Google Stillwater & Muskogee",
+   "tenant": "Google",
+   "state": "OK",
+   "place": "Stillwater & Muskogee",
+   "stage": "contracted",
+   "loadMW": null,
+   "loadNote": "Load not disclosed.",
+   "utility": "OG&E",
+   "regulator": "Oklahoma Corporation Commission",
+   "dockets": [
+    {
+     "label": "OG&E–Google contract (Apr 2026)",
+     "url": "https://ogeenergy.gcs-web.com/node/45666"
+    }
+   ],
+   "summary": "Three data centers under construction. OG&E says the Google contract will be the template for its large-load tariff.",
+   "whoPays": "Google commits to pay 100% of the cost of connecting its sites to the grid.",
+   "sources": [
+    "s82",
+    "s83"
+   ],
+   "lat": 36.12,
+   "lon": -97.06
+  },
+  {
+   "id": "google-pryor",
+   "name": "Google Pryor",
+   "tenant": "Google",
+   "state": "OK",
+   "place": "MidAmerica Industrial Park, Pryor",
+   "stage": "operating",
+   "loadMW": null,
+   "loadNote": "Load not disclosed. Investment has grown in several rounds.",
+   "utility": "Grand River Dam Authority (state-owned)",
+   "regulator": "GRDA board (not OCC rate-regulated)",
+   "dockets": [],
+   "summary": "A long-running Google campus served by public power, with 700+ MW of contracted solar.",
+   "whoPays": "Set by contract with GRDA, a public power agency outside OCC rate regulation.",
+   "sources": [
+    "s86",
+    "s98"
+   ],
+   "lat": 36.25,
+   "lon": -95.29
+  },
+  {
+   "id": "google-wm",
+   "name": "Google West Memphis",
+   "tenant": "Google",
+   "state": "AR",
+   "place": "West Memphis, Crittenden County",
+   "stage": "construction",
+   "loadMW": 600,
+   "loadNote": "Sources range from 400 to 600 MW. An amended contract expands demand, but the amount is redacted.",
+   "utility": "Entergy Arkansas",
+   "regulator": "Arkansas PSC",
+   "dockets": [
+    {
+     "label": "APSC special rates contract (Google subsidiary)",
+     "url": "https://www.energy-storage.news/arkansas-utility-seeks-approval-of-1-4gwh-hybrid-bess-with-financial-support-from-google-as-part-of-data-centre-deal/"
+    }
+   ],
+   "summary": "A $4 billion campus. A second phase (October 2026) adds about $600 million in Google-funded substation and transmission work, plus a solar-and-battery project in Jefferson County.",
+   "whoPays": "Entergy says Google covers 100% of power and infrastructure costs. One report says Google funds about a third of the solar-and-battery project's construction cost. Contract details are redacted.",
+   "sources": [
+    "s64",
+    "s65",
+    "s66",
+    "s67"
+   ],
+   "lat": 35.15,
+   "lon": -90.18
+  },
+  {
+   "id": "msft-abilene",
+   "name": "Microsoft at Crusoe Abilene",
+   "tenant": "Microsoft",
+   "state": "TX",
+   "place": "Abilene",
+   "stage": "construction",
+   "loadMW": 900,
+   "loadNote": "Part of Crusoe's 900 MW Abilene expansion.",
+   "utility": "On-site power (details not public)",
+   "regulator": "PUC of Texas / ERCOT; TCEQ",
+   "dockets": [],
+   "summary": "Microsoft is taking space in a separately powered campus next to Stargate Abilene.",
+   "whoPays": "Private.",
+   "sources": [
+    "s102"
+   ],
+   "lat": 32.4,
+   "lon": -99.62
+  },
+  {
+   "id": "fort-meade",
+   "name": "Fort Meade hyperscale campus",
+   "tenant": "Not disclosed (developer: Stonebridge)",
+   "state": "FL",
+   "place": "Fort Meade, Polk County",
+   "stage": "announced",
+   "loadMW": 1200,
+   "loadNote": "About 1.2 GW, to come from Duke Energy near its Hines Energy Complex.",
+   "utility": "Duke Energy Florida",
+   "regulator": "Florida PSC; city, county and water district permits",
+   "dockets": [
+    {
+     "label": "Fort Meade development agreement (Apr 14, 2026)",
+     "url": "https://spectrumlocalnews.com/tampa/news/2026/04/15/fort-meade-data-center-approved-despite-residents-concerns"
+    }
+   ],
+   "summary": "Pitched as Florida's first hyperscale AI campus, on about 1,300 acres, at a reported $2.6 billion. The city approved a 20-year development agreement unanimously in April 2026. Water, wildlife and county permits were still needed. Florida's commerce secretary called the plan 'fundamentally flawed'.",
+   "whoPays": "Would fall under Florida's 2026 large-load law (SB 484), which requires each large customer to bear its own full cost of service. Who will operate the campus has not been disclosed.",
+   "sources": [
+    "s110",
+    "s111",
+    "s112"
+   ],
+   "lat": 27.75,
+   "lon": -81.8
+  },
+  {
+   "id": "desoto-dcip",
+   "name": "DCIP DeSoto County AI campus",
+   "tenant": "Not disclosed (developer: DCIP Group)",
+   "state": "FL",
+   "place": "DeSoto County, near Arcadia",
+   "stage": "announced",
+   "loadMW": 4000,
+   "loadNote": "Up to 4 GW at full build-out, which would make it one of the largest proposals in the country.",
+   "utility": "Not confirmed; first phase planned to run on natural gas",
+   "regulator": "DeSoto County (zoning); state air and water permits",
+   "dockets": [],
+   "summary": "Planned to grow to roughly 1,300 acres. The first phase sits on 34 acres at a decommissioned power plant and would rely on gas. County commissioners fast-tracked reviews, then considered a data center moratorium after resident backlash.",
+   "whoPays": "Not public. Officials have pitched it as a boost to county finances.",
+   "sources": [
+    "s113",
+    "s114",
+    "s115"
+   ],
+   "lat": 27.22,
+   "lon": -81.86
+  },
+  {
+   "id": "project-tango",
+   "name": "Project Tango",
+   "tenant": "Not disclosed",
+   "state": "FL",
+   "place": "Western Palm Beach County",
+   "stage": "cancelled",
+   "loadMW": 600,
+   "loadNote": "Was projected to draw about 600 MW.",
+   "utility": "Florida Power & Light",
+   "regulator": "Palm Beach County Commission (zoning)",
+   "dockets": [],
+   "summary": "A 3.6-million-square-foot campus near the Everglades. County commissioners rejected it 5–1 on July 15, 2026, and then paused new applications for data centers of 50 MW or more for up to a year.",
+   "whoPays": "Not applicable. FPL says data centers fund 100% of new generation built for them.",
+   "sources": [
+    "s116",
+    "s117"
+   ],
+   "lat": 26.7,
+   "lon": -80.45
+  },
+  {
+   "id": "louisville-powerhouse",
+   "name": "PowerHouse Louisville",
+   "tenant": "PowerHouse Data Centers & Poe Companies",
+   "state": "KY",
+   "place": "West Louisville, Jefferson County",
+   "stage": "contracted",
+   "loadMW": 402,
+   "loadNote": "402 MW planned. The first 130 MW was scheduled to be available in October 2026.",
+   "utility": "LG&E",
+   "regulator": "Kentucky PSC",
+   "dockets": [
+    {
+     "label": "LG&E first major data center customer (Jan 2025)",
+     "url": "https://lge-ku.com/newsroom/press-releases/2025/01/16/lge-announces-first-major-data-center-electric-customer"
+    }
+   ],
+   "summary": "Billed as Kentucky's first hyperscale data center. It is served by a new LG&E switch station and an on-site substation. A July 2026 letter from a member of Congress asked LG&E how other customers will be protected.",
+   "whoPays": "Expected to fall under LG&E/KU's proposed data center rate (EHLF), whose approval status is unclear.",
+   "sources": [
+    "s118",
+    "s119"
+   ],
+   "lat": 38.24,
+   "lon": -85.8
+  },
+  {
+   "id": "meta-mason",
+   "name": "Meta Mason County",
+   "tenant": "Meta",
+   "state": "KY",
+   "place": "Near Maysville, Mason County",
+   "stage": "announced",
+   "loadMW": 400,
+   "loadNote": "About 400 MW per one report. The utility separately reported an unnamed customer's request for 2.2 GW by 2028, which may refer to the same site.",
+   "utility": "East Kentucky Power Cooperative (via Fleming-Mason Energy)",
+   "regulator": "Kentucky PSC",
+   "dockets": [
+    {
+     "label": "KY PSC Case 2025-00140 (EKPC large-load tariff)",
+     "url": "https://psc.ky.gov/PSCSCF/2025%20cases/2025-00140/20251030_PSC_ORDER.pdf"
+    }
+   ],
+   "summary": "Over 2,000 acres were rezoned in May 2026. Meta was named in October 2026, when the county approved a 40-year tax deal. The site is near a coal plant that is being converted to also burn gas. In March 2026 the co-op told regulators it was not yet under contract.",
+   "whoPays": "Meta would fund grid upgrades and buy power under EKPC's PSC-approved large-load rate. A local group announced plans to sue over the project.",
+   "sources": [
+    "s120",
+    "s121",
+    "s122",
+    "s123",
+    "s124"
+   ],
+   "lat": 38.62,
+   "lon": -83.77
+  },
+  {
+   "id": "meta-gallatin",
+   "name": "Meta Gallatin",
+   "tenant": "Meta",
+   "state": "TN",
+   "place": "Gallatin, Sumner County",
+   "stage": "operating",
+   "loadMW": 300,
+   "loadNote": "About 300 MW when fully built, per one tracker. Other trackers list individual buildings of 40–99 MW.",
+   "utility": "TVA (via local power company)",
+   "regulator": "TVA Board",
+   "dockets": [],
+   "summary": "An operating campus that is expanding, with total investment around $1 billion or more. Meta matches its use with more than 500 MW of local solar through TVA.",
+   "whoPays": "Pays TVA rates. New or expanding data center loads now face TVA's Capacity Commitment Charge.",
+   "sources": [
+    "s125",
+    "s126"
+   ],
+   "lat": 36.39,
+   "lon": -86.45
+  },
+  {
+   "id": "amazon-nwla",
+   "name": "AWS northwest Louisiana campuses",
+   "tenant": "Amazon Web Services (built and owned by STACK)",
+   "state": "LA",
+   "place": "Caddo & Bossier parishes, Shreveport",
+   "stage": "contracted",
+   "loadMW": null,
+   "loadNote": "Load not disclosed. Investment grew from $12 billion to $18 billion with a third campus.",
+   "utility": "SWEPCO (AEP)",
+   "regulator": "Louisiana PSC",
+   "dockets": [],
+   "summary": "Three connected campuses. SWEPCO says it will serve the first load from existing plants and power purchases rather than a new plant built for Amazon.",
+   "whoPays": "Amazon says it pays 100% of grid upgrades (substations, transmission). AEP says no costs will be passed to other customers. Consumer advocates criticized the nondisclosure agreements used during site selection.",
+   "sources": [
+    "s127",
+    "s128",
+    "s129"
+   ],
+   "lat": 32.52,
+   "lon": -93.75
+  },
+  {
+   "id": "avaio-leo",
+   "name": "Project Leo",
+   "tenant": "AVAIO Digital Partners",
+   "state": "AR",
+   "place": "Pulaski County, near Little Rock",
+   "stage": "contracted",
+   "loadMW": 1000,
+   "loadNote": "Entergy is contracted for 150 MW starting June 2027. AVAIO says demand could reach 1 GW.",
+   "utility": "Entergy Arkansas",
+   "regulator": "Arkansas PSC",
+   "dockets": [],
+   "summary": "A 760-acre campus, announced January 2026. The first phase is $6 billion, with up to $21 billion at full build-out.",
+   "whoPays": "AVAIO pays its own interconnection costs. Entergy says large customers pay the full cost of the infrastructure needed to serve them.",
+   "sources": [
+    "s130",
+    "s131",
+    "s132"
+   ],
+   "lat": 34.68,
+   "lon": -92.25
+  },
+  {
+   "id": "meta-montgomery",
+   "name": "Meta Montgomery",
+   "tenant": "Meta",
+   "state": "AL",
+   "place": "Montgomery",
+   "stage": "operating",
+   "loadMW": 358,
+   "loadNote": "About 153 MW of IT load operating, projected at about 358 MW by early 2027 (one estimate). Other trackers list smaller buildings.",
+   "utility": "Alabama Power",
+   "regulator": "Alabama PSC",
+   "dockets": [
+    {
+     "label": "APSC approval of Stockton I & II solar for Meta (Dec 2025)",
+     "url": "https://insideclimatenews.org/news/03122025/alabama-public-service-commission-approves-rate-freeze-data-center-solar-projects/"
+    }
+   ],
+   "summary": "Announced in 2024 at $800 million; investment later rose above $1.5 billion. Regulators approved two solar farms tied to Meta.",
+   "whoPays": "Alabama Power can pass the solar projects' costs to a Meta subsidiary for 20 years. The PSC says data centers must cover the cost of any extra resources they need.",
+   "sources": [
+    "s133",
+    "s134",
+    "s135"
+   ],
+   "lat": 32.36,
+   "lon": -86.3
+  },
+  {
+   "id": "qts-richmond",
+   "name": "QTS Richmond",
+   "tenant": "QTS (Blackstone); hyperscale tenants",
+   "state": "VA",
+   "place": "Henrico County",
+   "stage": "operating",
+   "loadMW": 2054,
+   "loadNote": "About 921 MW online and about 2,054 MW at full build-out, per one tracker. Reported as Virginia's largest operating campus by power.",
+   "utility": "Dominion Energy Virginia",
+   "regulator": "Virginia SCC",
+   "dockets": [],
+   "summary": "A multi-building campus outside Richmond, part of data center growth moving south from Northern Virginia.",
+   "whoPays": "New contracts fall under Dominion's GS-5 rate class from January 2027.",
+   "sources": [
+    "s136",
+    "s137"
+   ],
+   "lat": 37.55,
+   "lon": -77.4
+  },
+  {
+   "id": "google-sc",
+   "name": "Google Berkeley & Dorchester campuses",
+   "tenant": "Google",
+   "state": "SC",
+   "place": "Berkeley County & Dorchester County (Ridgeville)",
+   "stage": "construction",
+   "loadMW": null,
+   "loadNote": "Load not disclosed. One tracker lists the Ridgeville site at 80 MW.",
+   "utility": "Not disclosed in sources",
+   "regulator": "SC PSC / utility board (depends on utility)",
+   "dockets": [],
+   "summary": "Google's Berkeley County campus is South Carolina's largest operating data center. In October 2025, Google announced $9 billion more, including two new campuses in Dorchester County.",
+   "whoPays": "Not public.",
+   "sources": [
+    "s138",
+    "s139"
+   ],
+   "lat": 33.05,
+   "lon": -80.1
+  }
+ ],
+ "generation": [
+  {
+   "id": "g1",
+   "name": "Two combined-cycle gas units (Richland Parish)",
+   "owner": "Entergy Louisiana",
+   "state": "LA",
+   "serves": [
+    "hyperion"
+   ],
+   "fuel": "gas-cc",
+   "mw": 1508,
+   "status": "construction",
+   "year": "2028–2029",
+   "note": "Part of 2,262 MW approved in Aug 2025. Sources differ on online date (late 2028 vs mid-2029).",
+   "sources": [
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "id": "g2",
+   "name": "Waterford-site combined-cycle unit (St. Charles Parish)",
+   "owner": "Entergy Louisiana",
+   "state": "LA",
+   "serves": [
+    "hyperion"
+   ],
+   "fuel": "gas-cc",
+   "mw": 754,
+   "status": "approved",
+   "year": "2028–2029",
+   "note": "Third unit in the 2025 Hyperion approval.",
+   "sources": [
+    "s7"
+   ]
+  },
+  {
+   "id": "g3",
+   "name": "Seven additional gas plants (Richland & Pointe Coupee)",
+   "owner": "Entergy Louisiana",
+   "state": "LA",
+   "serves": [
+    "hyperion"
+   ],
+   "fuel": "gas-cc",
+   "mw": 5278,
+   "status": "proposed",
+   "year": "TBD",
+   "note": "About $12.9B. The mix of plant types is not fully public, so it is estimated here as combined-cycle (the lower-emitting case).",
+   "sources": [
+    "s1",
+    "s3",
+    "s4"
+   ]
+  },
+  {
+   "id": "g4",
+   "name": "Meta-funded solar and storage commitment",
+   "owner": "Various (via Entergy)",
+   "state": "LA",
+   "serves": [
+    "hyperion"
+   ],
+   "fuel": "solar-storage",
+   "mw": 2500,
+   "status": "proposed",
+   "year": "TBD",
+   "note": "'Up to' 2,500 MW. Earlier filings cited 1,500 MW.",
+   "sources": [
+    "s5"
+   ]
+  },
+  {
+   "id": "g5",
+   "name": "Southaven permanent turbine plant (41 turbines)",
+   "owner": "xAI",
+   "state": "MS",
+   "serves": [
+    "xai-southaven"
+   ],
+   "fuel": "gas-onsite",
+   "mw": 1200,
+   "status": "construction",
+   "year": "2026–2027",
+   "note": "Clean Air Act permit granted March 2026.",
+   "sources": [
+    "s52",
+    "s104"
+   ]
+  },
+  {
+   "id": "g6",
+   "name": "Temporary mobile turbines (Southaven)",
+   "owner": "xAI",
+   "state": "MS",
+   "serves": [
+    "xai-southaven"
+   ],
+   "fuel": "gas-onsite",
+   "mw": 495,
+   "status": "operating",
+   "year": "2025–2026",
+   "note": "Counts vary widely by source (27 to 69 units). Removal was to begin as early as Aug 2026.",
+   "sources": [
+    "s53",
+    "s52"
+   ]
+  },
+  {
+   "id": "g7",
+   "name": "On-site turbines (Memphis)",
+   "owner": "xAI",
+   "state": "TN",
+   "serves": [
+    "colossus-1"
+   ],
+   "fuel": "gas-onsite",
+   "mw": 190,
+   "status": "operating",
+   "year": "2024–2027",
+   "note": "Roughly 12 units at about 16 MW each. A local permit allows 15 turbines through Jan 2027.",
+   "sources": [
+    "s56",
+    "s55"
+   ]
+  },
+  {
+   "id": "g8",
+   "name": "TVA / MLGW grid supply",
+   "owner": "TVA",
+   "state": "TN",
+   "serves": [
+    "colossus-1"
+   ],
+   "fuel": "grid",
+   "mw": 300,
+   "status": "operating",
+   "year": "2025–2026",
+   "note": "TVA's system mix: nuclear, gas, coal, hydro.",
+   "sources": [
+    "s54",
+    "s55"
+   ]
+  },
+  {
+   "id": "g9",
+   "name": "Delta Blues Advanced Power Station (Greenville)",
+   "owner": "Entergy Mississippi",
+   "state": "MS",
+   "serves": [
+    "aws-ms"
+   ],
+   "fuel": "gas-cc",
+   "mw": 754,
+   "status": "construction",
+   "year": "2028",
+   "note": "Serves AWS under a confidential long-term agreement.",
+   "sources": [
+    "s49",
+    "s50"
+   ]
+  },
+  {
+   "id": "g10",
+   "name": "Vicksburg and Traceview combined-cycle plants",
+   "owner": "Entergy Mississippi",
+   "state": "MS",
+   "serves": [
+    "aws-ms"
+   ],
+   "fuel": "gas-cc",
+   "mw": 1346,
+   "status": "construction",
+   "year": "2028–2029",
+   "note": "The balance of Entergy's stated 2,100 MW for three plants. Another source puts each at 754 MW.",
+   "sources": [
+    "s49"
+   ]
+  },
+  {
+   "id": "g11",
+   "name": "New combined-cycle gas (2025 certification)",
+   "owner": "Georgia Power",
+   "state": "GA",
+   "serves": [
+    "system:GA"
+   ],
+   "fuel": "gas-cc",
+   "mw": 3600,
+   "status": "approved",
+   "year": "2029–2031",
+   "note": "'More than 3,600 MW.' About 80% of the 9,885 MW package is for data centers.",
+   "sources": [
+    "s11",
+    "s12",
+    "s13"
+   ]
+  },
+  {
+   "id": "g12",
+   "name": "Battery storage (2025 certification)",
+   "owner": "Georgia Power",
+   "state": "GA",
+   "serves": [
+    "system:GA"
+   ],
+   "fuel": "battery",
+   "mw": 3000,
+   "status": "approved",
+   "year": "2027–2030",
+   "note": "'More than 3,000 MW.'",
+   "sources": [
+    "s12"
+   ]
+  },
+  {
+   "id": "g13",
+   "name": "Solar + battery (2025 certification)",
+   "owner": "Georgia Power",
+   "state": "GA",
+   "serves": [
+    "system:GA"
+   ],
+   "fuel": "solar-storage",
+   "mw": 350,
+   "status": "approved",
+   "year": "TBD",
+   "note": "",
+   "sources": [
+    "s12"
+   ]
+  },
+  {
+   "id": "g14",
+   "name": "Power purchase agreements and other resources",
+   "owner": "Georgia Power",
+   "state": "GA",
+   "serves": [
+    "system:GA"
+   ],
+   "fuel": "ppa",
+   "mw": 2935,
+   "status": "approved",
+   "year": "TBD",
+   "note": "The remainder of the 9,885 MW package. The fuel mix varies; not estimated.",
+   "sources": [
+    "s11",
+    "s12"
+   ]
+  },
+  {
+   "id": "g15",
+   "name": "Lindsay Hill gas plant (purchase of existing plant)",
+   "owner": "Alabama Power",
+   "state": "AL",
+   "serves": [
+    "system:AL"
+   ],
+   "fuel": "gas-cc",
+   "mw": 895,
+   "status": "approved",
+   "year": "Purchased 2025",
+   "note": "An existing plant, not a new build. The forecast that justified it included two large data center projects.",
+   "existing": true,
+   "sources": [
+    "s46"
+   ]
+  },
+  {
+   "id": "g16",
+   "name": "New combined-cycle gas (2025 Carolinas plan)",
+   "owner": "Duke Energy",
+   "state": "NC",
+   "serves": [
+    "system:NC"
+   ],
+   "fuel": "gas-cc",
+   "mw": 6825,
+   "status": "proposed",
+   "year": "By 2033",
+   "note": "Planned for Person County NC, Anderson County SC and a third site. Status of the NCUC's final order is being confirmed.",
+   "sources": [
+    "s33",
+    "s34"
+   ]
+  },
+  {
+   "id": "g17",
+   "name": "New combustion turbines (2025 Carolinas plan)",
+   "owner": "Duke Energy",
+   "state": "NC",
+   "serves": [
+    "system:NC"
+   ],
+   "fuel": "gas-ct",
+   "mw": 2825,
+   "status": "proposed",
+   "year": "By 2033",
+   "note": "Peaking units.",
+   "sources": [
+    "s33"
+   ]
+  },
+  {
+   "id": "g18",
+   "name": "Temporary 'bridge power' engines (57 units)",
+   "owner": "Duke Energy Progress",
+   "state": "NC",
+   "serves": [
+    "aws-richmond"
+   ],
+   "fuel": "diesel",
+   "mw": null,
+   "status": "approved",
+   "year": "Until grid hookup",
+   "note": "Capacity not reported. Must be retired within a year of starting.",
+   "sources": [
+    "s35",
+    "s36"
+   ]
+  },
+  {
+   "id": "g19",
+   "name": "Canadys gas plant (Colleton County)",
+   "owner": "Santee Cooper & Dominion Energy SC",
+   "state": "SC",
+   "serves": [
+    "colleton-sc",
+    "system:SC"
+   ],
+   "fuel": "gas-cc",
+   "mw": 2180,
+   "status": "approved",
+   "year": "Early 2030s",
+   "note": "On a former coal plant site. Authorized by the 2025 Energy Security Act.",
+   "sources": [
+    "s40",
+    "s42"
+   ]
+  },
+  {
+   "id": "g20",
+   "name": "Chesterfield Energy Reliability Center",
+   "owner": "Dominion Energy Virginia",
+   "state": "VA",
+   "serves": [
+    "system:VA"
+   ],
+   "fuel": "gas-ct",
+   "mw": 944,
+   "status": "approved",
+   "year": "~2029",
+   "note": "Peaker plant approved Nov 2025, about $1.47B. Air permit challenged.",
+   "sources": [
+    "s22",
+    "s29"
+   ]
+  },
+  {
+   "id": "g21",
+   "name": "On-site gas turbines (Abilene)",
+   "owner": "Crusoe",
+   "state": "TX",
+   "serves": [
+    "stargate-abilene"
+   ],
+   "fuel": "gas-onsite",
+   "mw": 360,
+   "status": "operating",
+   "year": "2026",
+   "note": "GE LM2500XPRESS and Titan 350 units. More units were reported under construction.",
+   "sources": [
+    "s74",
+    "s73"
+   ]
+  },
+  {
+   "id": "g22",
+   "name": "Phase 1 gas turbines (HyperGrid)",
+   "owner": "Fermi America",
+   "state": "TX",
+   "serves": [
+    "fermi"
+   ],
+   "fuel": "gas-onsite",
+   "mw": 2000,
+   "status": "proposed",
+   "year": "Was targeted for 2026",
+   "note": "About 2 GW of turbines acquired. TCEQ preliminarily approved 6 GW.",
+   "sources": [
+    "s75",
+    "s76"
+   ]
+  },
+  {
+   "id": "g23",
+   "name": "AP1000 nuclear reactors (four)",
+   "owner": "Fermi America",
+   "state": "TX",
+   "serves": [
+    "fermi"
+   ],
+   "fuel": "nuclear",
+   "mw": 4400,
+   "status": "proposed",
+   "year": "2030s+",
+   "note": "Would need years of NRC licensing.",
+   "sources": [
+    "s75"
+   ]
+  },
+  {
+   "id": "g24",
+   "name": "McCloud Generation (813 modular gas generators)",
+   "owner": "El Paso Electric",
+   "state": "TX",
+   "serves": [
+    "meta-elpaso"
+   ],
+   "fuel": "gas-engine",
+   "mw": 366,
+   "status": "proposed",
+   "year": "2027",
+   "note": "Five-year bridge serving only Meta. PUCT decision pending.",
+   "sources": [
+    "s77",
+    "s78"
+   ]
+  },
+  {
+   "id": "g25",
+   "name": "Co-located solar + battery (Haskell County)",
+   "owner": "Intersect Power / TPG",
+   "state": "TX",
+   "serves": [
+    "google-tx"
+   ],
+   "fuel": "solar-storage",
+   "mw": null,
+   "status": "construction",
+   "year": "TBD",
+   "note": "Capacity not disclosed.",
+   "sources": [
+    "s79",
+    "s80"
+   ]
+  },
+  {
+   "id": "g26",
+   "name": "Goodnight gas plant (Armstrong County)",
+   "owner": "Not disclosed",
+   "state": "TX",
+   "serves": [
+    "google-tx"
+   ],
+   "fuel": "gas-cc",
+   "mw": null,
+   "status": "proposed",
+   "year": "TBD",
+   "note": "No carbon capture, per one analysis. Capacity not disclosed.",
+   "sources": [
+    "s80"
+   ]
+  },
+  {
+   "id": "g27",
+   "name": "Jefferson Power Station (Redfield)",
+   "owner": "Entergy Arkansas",
+   "state": "AR",
+   "serves": [
+    "system:AR"
+   ],
+   "fuel": "gas-cc",
+   "mw": 754,
+   "status": "proposed",
+   "year": "2029",
+   "note": "$1.6B, pending APSC approval.",
+   "sources": [
+    "s68"
+   ]
+  },
+  {
+   "id": "g28",
+   "name": "Jefferson County solar + battery (Google-supported)",
+   "owner": "Entergy Arkansas",
+   "state": "AR",
+   "serves": [
+    "google-wm"
+   ],
+   "fuel": "solar-storage",
+   "mw": 600,
+   "status": "proposed",
+   "year": "2028",
+   "note": "Includes a 1.4 GWh battery. Google funds part of it.",
+   "sources": [
+    "s66",
+    "s64"
+   ]
+  },
+  {
+   "id": "g29",
+   "name": "Mill Creek 6 combined-cycle",
+   "owner": "LG&E / KU",
+   "state": "KY",
+   "serves": [
+    "system:KY"
+   ],
+   "fuel": "gas-cc",
+   "mw": 645,
+   "status": "approved",
+   "year": "2031",
+   "note": "Cost recovery tied to signed data center service agreements.",
+   "sources": [
+    "s61",
+    "s62"
+   ]
+  },
+  {
+   "id": "g30",
+   "name": "Brown 12 combined-cycle",
+   "owner": "LG&E / KU",
+   "state": "KY",
+   "serves": [
+    "system:KY"
+   ],
+   "fuel": "gas-cc",
+   "mw": 645,
+   "status": "approved",
+   "year": "~2030",
+   "note": "",
+   "sources": [
+    "s61",
+    "s62"
+   ]
+  },
+  {
+   "id": "g31",
+   "name": "New gas under construction",
+   "owner": "TVA",
+   "state": "TN",
+   "serves": [
+    "system:TN"
+   ],
+   "fuel": "gas-cc",
+   "mw": 3700,
+   "status": "construction",
+   "year": "2026–2029",
+   "note": "'Over 3,700 MW.' The mix of combined-cycle and peakers is not separated here; estimated as combined-cycle. A later report cites 4,120 MW under construction and 3,000 MW in planning.",
+   "sources": [
+    "s59",
+    "s140"
+   ]
+  },
+  {
+   "id": "g32",
+   "name": "Additional planned gas (short-term plan)",
+   "owner": "TVA",
+   "state": "TN",
+   "serves": [
+    "system:TN"
+   ],
+   "fuel": "gas-cc",
+   "mw": 3300,
+   "status": "proposed",
+   "year": "Late 2020s",
+   "note": "The remainder of 'nearly 7,000 MW' in TVA's near-term gas strategy.",
+   "sources": [
+    "s59",
+    "s60"
+   ]
+  },
+  {
+   "id": "g33",
+   "name": "Solar power purchase (Leeward)",
+   "owner": "Leeward Energy",
+   "state": "OK",
+   "serves": [
+    "google-pryor"
+   ],
+   "fuel": "solar",
+   "mw": 700,
+   "status": "approved",
+   "year": "TBD",
+   "note": "'More than 700 MW.'",
+   "sources": [
+    "s98"
+   ]
+  },
+  {
+   "id": "g34",
+   "name": "Smith Energy Complex (existing)",
+   "owner": "Duke Energy Progress",
+   "state": "NC",
+   "serves": [
+    "aws-richmond"
+   ],
+   "fuel": "gas-cc",
+   "mw": 2200,
+   "status": "operating",
+   "year": "2001+",
+   "note": "An existing plant next to the campus, not built for it. Shown for context only and excluded from totals.",
+   "existing": true,
+   "sources": [
+    "s37"
+   ]
+  },
+  {
+   "id": "g35",
+   "name": "Grid supply via Oncor/ERCOT (Abilene)",
+   "owner": "ERCOT market",
+   "state": "TX",
+   "serves": [
+    "stargate-abilene"
+   ],
+   "fuel": "grid",
+   "mw": 200,
+   "status": "operating",
+   "year": "2022–2024",
+   "note": "200 MW substation.",
+   "sources": [
+    "s73"
+   ]
+  },
+  {
+   "id": "g36",
+   "name": "Stockton I & II solar (Baldwin County)",
+   "owner": "Alabama Power",
+   "state": "AL",
+   "serves": [
+    "meta-montgomery"
+   ],
+   "fuel": "solar",
+   "mw": 260,
+   "status": "approved",
+   "year": "TBD",
+   "note": "80 MW + 180 MW. Costs passed to a Meta subsidiary for 20 years.",
+   "sources": [
+    "s135"
+   ]
+  },
+  {
+   "id": "g37",
+   "name": "Local solar matched to Meta Gallatin",
+   "owner": "Various (via TVA)",
+   "state": "TN",
+   "serves": [
+    "meta-gallatin"
+   ],
+   "fuel": "solar",
+   "mw": 500,
+   "status": "approved",
+   "year": "Various",
+   "note": "'More than 500 MW.'",
+   "sources": [
+    "s125"
+   ]
+  },
+  {
+   "id": "g38",
+   "name": "First-phase gas generation (DeSoto)",
+   "owner": "DCIP Group",
+   "state": "FL",
+   "serves": [
+    "desoto-dcip"
+   ],
+   "fuel": "gas-onsite",
+   "mw": null,
+   "status": "proposed",
+   "year": "TBD",
+   "note": "Capacity not disclosed. On a decommissioned power plant site.",
+   "sources": [
+    "s113",
+    "s114"
+   ]
+  }
+ ],
+ "fuels": {
+  "gas-cc": {
+   "label": "Gas, combined-cycle",
+   "lbPerMWh": 800,
+   "cf": 0.6,
+   "color": "gas"
+  },
+  "gas-ct": {
+   "label": "Gas, peaker (combustion turbine)",
+   "lbPerMWh": 1150,
+   "cf": 0.15,
+   "color": "gas2"
+  },
+  "gas-onsite": {
+   "label": "Gas turbines on-site",
+   "lbPerMWh": 1100,
+   "cf": 0.7,
+   "color": "gas3"
+  },
+  "gas-engine": {
+   "label": "Gas engines on-site",
+   "lbPerMWh": 1000,
+   "cf": 0.7,
+   "color": "gas3"
+  },
+  "diesel": {
+   "label": "Diesel engines",
+   "lbPerMWh": 1600,
+   "cf": 0.3,
+   "color": "diesel"
+  },
+  "nuclear": {
+   "label": "Nuclear",
+   "lbPerMWh": 0,
+   "cf": 0.9,
+   "color": "nuclear"
+  },
+  "solar": {
+   "label": "Solar",
+   "lbPerMWh": 0,
+   "cf": 0.25,
+   "color": "solar"
+  },
+  "solar-storage": {
+   "label": "Solar + battery",
+   "lbPerMWh": 0,
+   "cf": 0.25,
+   "color": "solar"
+  },
+  "battery": {
+   "label": "Battery storage",
+   "lbPerMWh": 0,
+   "cf": 0,
+   "color": "battery"
+  },
+  "grid": {
+   "label": "Grid supply (system mix)",
+   "lbPerMWh": null,
+   "cf": null,
+   "color": "grid"
+  },
+  "ppa": {
+   "label": "Power purchases (mixed)",
+   "lbPerMWh": null,
+   "cf": null,
+   "color": "grid"
+  }
+ },
+ "tariffs": [
+  {
+   "id": "t-dominion",
+   "utility": "Dominion Energy Virginia",
+   "name": "GS-5 large-load rate class",
+   "state": "VA",
+   "regulator": "Virginia SCC",
+   "status": "approved",
+   "statusNote": "Approved Nov 2025; effective Jan 1, 2027",
+   "appliesTo": "Over 25 MW with a load factor above 75%",
+   "term": "14 years",
+   "minBill": "At least 85% of contracted transmission & distribution demand and 60% of generation demand",
+   "collateral": "Required up front (amount not public)",
+   "exit": "Exit fees if a customer leaves before the term ends",
+   "transparency": "Tariff public; individual contracts not",
+   "sources": [
+    "s21",
+    "s22",
+    "s23"
+   ]
+  },
+  {
+   "id": "t-gapower",
+   "utility": "Georgia Power",
+   "name": "PSC large-load rules",
+   "state": "GA",
+   "regulator": "Georgia PSC",
+   "status": "approved",
+   "statusNote": "Adopted Jan 2025",
+   "appliesTo": "100 MW and up",
+   "term": "Up to 15 years (was 5)",
+   "minBill": "Customer pays the higher of normal rates or a minimum bill",
+   "collateral": "Financial security provisions allowed",
+   "exit": "Termination payments. Sources conflict: the remaining term's minimum bills, or as little as 2 years",
+   "transparency": "Contracts filed with PSC 30 days before signing; often redacted",
+   "sources": [
+    "s14",
+    "s15",
+    "s109",
+    "s16"
+   ]
+  },
+  {
+   "id": "t-duke",
+   "utility": "Duke Energy Carolinas & Progress",
+   "name": "Data center schedule (NC)",
+   "state": "NC",
+   "regulator": "NCUC",
+   "status": "approved",
+   "statusNote": "Settled Oct 2026; approved with Nov 2026 rate orders",
+   "appliesTo": "Data centers above 100 MW",
+   "term": "15 years minimum reported (Duke had proposed 10 or 15)",
+   "minBill": "At least 75% of projected demand",
+   "collateral": "Not detailed in public summaries",
+   "exit": "Damages if a customer ends early or cuts demand; reported as a fraction of the remaining balance",
+   "transparency": "Settlement public",
+   "sources": [
+    "s30",
+    "s31",
+    "s32"
+   ]
+  },
+  {
+   "id": "t-santee",
+   "utility": "Santee Cooper",
+   "name": "Experimental large-load rate",
+   "state": "SC",
+   "regulator": "Santee Cooper board",
+   "status": "approved",
+   "statusNote": "Adopted Apr 2025 for a 4-year trial",
+   "appliesTo": "50 MW and up",
+   "term": "15 years",
+   "minBill": "Not specified in public summaries",
+   "collateral": "Not specified",
+   "exit": "Not specified",
+   "transparency": "Rate public",
+   "sources": [
+    "s38",
+    "s39"
+   ]
+  },
+  {
+   "id": "t-entergy-la",
+   "utility": "Entergy Louisiana",
+   "name": "Meta–Hyperion contract (not a tariff)",
+   "state": "LA",
+   "regulator": "Louisiana PSC",
+   "status": "approved",
+   "statusNote": "Approved Aug 2025 (U-37425)",
+   "appliesTo": "One customer",
+   "term": "15 years",
+   "minBill": "Minimum bill requirements",
+   "collateral": "Parent-company guarantee",
+   "exit": "Not public",
+   "transparency": "Key terms withheld; an ALJ ordered some disclosure in 2026",
+   "sources": [
+    "s5",
+    "s6",
+    "s8"
+   ]
+  },
+  {
+   "id": "t-entergy-ms",
+   "utility": "Entergy Mississippi",
+   "name": "Confidential contracts under SB 2001",
+   "state": "MS",
+   "regulator": "Mississippi PSC (limited)",
+   "status": "approved",
+   "statusNote": "Contracts in effect",
+   "appliesTo": "Qualifying large projects",
+   "term": "Not public",
+   "minBill": "Not public",
+   "collateral": "Not public",
+   "exit": "Not public",
+   "transparency": "Confidential under state law; PSC cannot change rates during the contract",
+   "sources": [
+    "s48"
+   ]
+  },
+  {
+   "id": "t-entergy-ar",
+   "utility": "Entergy Arkansas",
+   "name": "Google special rates contract",
+   "state": "AR",
+   "regulator": "Arkansas PSC",
+   "status": "pending",
+   "statusNote": "Amendment under review",
+   "appliesTo": "One customer",
+   "term": "Redacted",
+   "minBill": "Redacted",
+   "collateral": "Google funds about $600M of infrastructure",
+   "exit": "Redacted",
+   "transparency": "Key terms redacted",
+   "sources": [
+    "s64",
+    "s65",
+    "s67"
+   ]
+  },
+  {
+   "id": "t-alpower",
+   "utility": "Alabama Power",
+   "name": "Contract review rules (Act 2026-610)",
+   "state": "AL",
+   "regulator": "Alabama PSC",
+   "status": "approved",
+   "statusNote": "Rules adopted Oct 2026",
+   "appliesTo": "Large data center contracts",
+   "term": "No minimum set by the rules",
+   "minBill": "Not set by the rules",
+   "collateral": "Not set by the rules",
+   "exit": "Not set by the rules",
+   "transparency": "Public filing names the company and maximum capacity; full contract is confidential",
+   "sources": [
+    "s44",
+    "s47"
+   ]
+  },
+  {
+   "id": "t-tva",
+   "utility": "TVA",
+   "name": "Data center rate (Capacity Commitment Charge)",
+   "state": "TN",
+   "regulator": "TVA Board",
+   "status": "approved",
+   "statusNote": "Approved Aug 2026; effective Oct 1, 2026",
+   "appliesTo": "New or expanding data center loads above 5 MW",
+   "term": "Not specified in public summaries",
+   "minBill": "Capacity Commitment Charge recovers extra capacity costs",
+   "collateral": "Upfront cost for large customers",
+   "exit": "Not specified",
+   "transparency": "Board action public",
+   "sources": [
+    "s57",
+    "s58",
+    "s60"
+   ]
+  },
+  {
+   "id": "t-fpl",
+   "utility": "Florida Power & Light",
+   "name": "LLCS-1 / LLCS-2",
+   "state": "FL",
+   "regulator": "Florida PSC",
+   "status": "approved",
+   "statusNote": "Approved Nov 2025; effective Jan 1, 2026",
+   "appliesTo": "Large data centers (3 GW cap proposed for LLCS-1)",
+   "term": "Not detailed in public summaries",
+   "minBill": "Incremental Generation Charge: customer funds 100% of new generation built for it",
+   "collateral": "See tariff sheets",
+   "exit": "See tariff sheets",
+   "transparency": "Tariff public",
+   "sources": [
+    "s87",
+    "s88",
+    "s89"
+   ]
+  },
+  {
+   "id": "t-lgeku",
+   "utility": "LG&E and KU",
+   "name": "Extremely High Load Factor (EHLF) service",
+   "state": "KY",
+   "regulator": "Kentucky PSC",
+   "status": "pending",
+   "statusNote": "Sources conflict on approval status",
+   "appliesTo": "New data centers of 100 MW and up",
+   "term": "Not confirmed",
+   "minBill": "Not confirmed",
+   "collateral": "Not confirmed",
+   "exit": "Not confirmed",
+   "transparency": "Separate PSC case",
+   "sources": [
+    "s62",
+    "s63"
+   ]
+  },
+  {
+   "id": "t-pso",
+   "utility": "Public Service Co. of Oklahoma",
+   "name": "Large-load rate class",
+   "state": "OK",
+   "regulator": "Oklahoma Corporation Commission",
+   "status": "approved",
+   "statusNote": "Approved 2–1 on Nov 5, 2026",
+   "appliesTo": "More than 75 MW",
+   "term": "Not detailed in public summaries",
+   "minBill": "Separate terms and conditions",
+   "collateral": "Not detailed",
+   "exit": "Not detailed",
+   "transparency": "Order public; further study ordered on self-supplied power",
+   "sources": [
+    "s85",
+    "s84"
+   ]
+  },
+  {
+   "id": "t-oge",
+   "utility": "OG&E",
+   "name": "Large-load tariff",
+   "state": "OK",
+   "regulator": "Oklahoma Corporation Commission",
+   "status": "pending",
+   "statusNote": "Filed Jun 17, 2026",
+   "appliesTo": "New data centers and other large users",
+   "term": "Based on the Google contract",
+   "minBill": "Pending",
+   "collateral": "Pending",
+   "exit": "Pending",
+   "transparency": "Filing public",
+   "sources": [
+    "s83",
+    "s82"
+   ]
+  },
+  {
+   "id": "t-ercot",
+   "utility": "ERCOT region (all wires utilities)",
+   "name": "SB 6 large-load interconnection rule",
+   "state": "TX",
+   "regulator": "PUC of Texas",
+   "status": "approved",
+   "statusNote": "Final rule Sep 18, 2026 (Project 58481)",
+   "appliesTo": "75 MW and up",
+   "term": "Interconnection rule, not a retail contract",
+   "minBill": "Not applicable (competitive retail market)",
+   "collateral": "Financial security and capital contributions required; study fee of at least $100,000",
+   "exit": "Can be curtailed in grid emergencies",
+   "transparency": "Rule public",
+   "sources": [
+    "s69",
+    "s70"
+   ]
+  },
+  {
+   "id": "t-apco",
+   "utility": "Appalachian Power",
+   "name": "Large-load terms (rate case)",
+   "state": "VA",
+   "regulator": "Virginia SCC",
+   "status": "pending",
+   "statusNote": "Decision due by Jan 15",
+   "appliesTo": "Large customers, mostly data centers",
+   "term": "Pending",
+   "minBill": "Pending",
+   "collateral": "Pending",
+   "exit": "Pending",
+   "transparency": "Case public",
+   "sources": [
+    "s28"
+   ]
+  },
+  {
+   "id": "t-epe",
+   "utility": "El Paso Electric",
+   "name": "Meta bridge generation case",
+   "state": "TX",
+   "regulator": "PUC of Texas",
+   "status": "pending",
+   "statusNote": "Judges recommended conditional approval",
+   "appliesTo": "One customer",
+   "term": "5-year bridge",
+   "minBill": "Not public",
+   "collateral": "Not public",
+   "exit": "Not public",
+   "transparency": "Judges asked for assurance that ratepayers won't pay",
+   "sources": [
+    "s77",
+    "s78"
+   ]
+  },
+  {
+   "id": "t-ekpc",
+   "utility": "East Kentucky Power Cooperative",
+   "name": "Large-load tariff",
+   "state": "KY",
+   "regulator": "Kentucky PSC",
+   "status": "approved",
+   "statusNote": "Approved Oct 30, 2025 (Case 2025-00140)",
+   "appliesTo": "Large new loads such as data centers",
+   "term": "Not detailed in public summaries",
+   "minBill": "Not detailed in public summaries",
+   "collateral": "Customer funds grid upgrades",
+   "exit": "Not detailed in public summaries",
+   "transparency": "Order public",
+   "sources": [
+    "s122",
+    "s123"
+   ]
+  }
+ ],
+ "pipeline": [
+  {
+   "id": "p-ercot",
+   "name": "ERCOT (Texas grid)",
+   "state": "TX",
+   "asOf": "Mid-2026",
+   "unit": "GW",
+   "requested": 445.8,
+   "contracted": 22,
+   "contractedLabel": "Met study requirements",
+   "operating": 5.9,
+   "extra": [
+    {
+     "label": "Approved to energize, not yet running",
+     "value": 3.2
+    }
+   ],
+   "note": "About 90% of requests are data centers by one count (70% by another). 321 GW had no studies submitted at all.",
+   "sources": [
+    "s71",
+    "s100"
+   ]
+  },
+  {
+   "id": "p-dominion",
+   "name": "Dominion Energy Virginia",
+   "state": "VA",
+   "asOf": "Sep 2026",
+   "unit": "GW",
+   "requested": 54.9,
+   "contracted": 9.8,
+   "contractedLabel": "Signed service agreements",
+   "operating": null,
+   "extra": [
+    {
+     "label": "Construction letters of authorization",
+     "value": 9.0
+    }
+   ],
+   "note": "Dominion calls the 54.9 GW 'contracted capacity in various stages'. Signed electric service agreements are a much smaller share. Sources disagree slightly on the latest split.",
+   "sources": [
+    "s24",
+    "s25"
+   ]
+  },
+  {
+   "id": "p-southern",
+   "name": "Southern Company (Georgia Power, Alabama Power, Mississippi Power)",
+   "state": "GA",
+   "asOf": "Q3 2026",
+   "unit": "GW",
+   "requested": 75,
+   "contracted": 21,
+   "contractedLabel": "Signed contracts",
+   "operating": null,
+   "extra": [
+    {
+     "label": "Late-stage talks",
+     "value": 7
+    }
+   ],
+   "note": "Management says it will 'risk-adjust' the 75 GW pipeline. Contracts include minimum bills meant to cover 100% of costs.",
+   "sources": [
+    "s90",
+    "s91"
+   ]
+  },
+  {
+   "id": "p-apco",
+   "name": "Appalachian Power (Virginia)",
+   "state": "VA",
+   "asOf": "Jul 2026",
+   "unit": "GW",
+   "requested": 25,
+   "contracted": 0.54,
+   "contractedLabel": "Contracted since 2024",
+   "operating": null,
+   "extra": [],
+   "note": "36 prospective large customers. Not all are data centers.",
+   "sources": [
+    "s28"
+   ]
+  },
+  {
+   "id": "p-tva",
+   "name": "TVA",
+   "state": "TN",
+   "asOf": "Jul 2025",
+   "unit": "GW",
+   "requested": 11,
+   "contracted": null,
+   "contractedLabel": "Signed",
+   "operating": null,
+   "extra": [],
+   "note": "11 GW of data center requests against a system of about 38 GW. Data centers were about 10% of TVA's load last year. This is the latest public request figure found.",
+   "sources": [
+    "s60"
+   ]
+  },
+  {
+   "id": "p-lgeku",
+   "name": "LG&E and KU (Kentucky)",
+   "state": "KY",
+   "asOf": "Oct 2025",
+   "unit": "GW",
+   "requested": null,
+   "contracted": 0.5,
+   "contractedLabel": "Signed agreements required to recover Mill Creek 6 costs",
+   "operating": 0,
+   "extra": [],
+   "note": "Intervenors noted no large data center was operating in Kentucky when the gas units were approved.",
+   "sources": [
+    "s61",
+    "s63"
+   ]
+  },
+  {
+   "id": "p-gapower",
+   "name": "Georgia Power (certified supply vs. contracts)",
+   "state": "GA",
+   "asOf": "Dec 2025 → Aug 2026",
+   "unit": "GW",
+   "requested": 9.9,
+   "contracted": 3.2,
+   "contractedLabel": "Largest single contract (OpenAI)",
+   "operating": null,
+   "extra": [],
+   "note": "Here the first bar is the new generation certified in Dec 2025, about 80% of it for data centers. PSC staff had urged approving only about a third, tied to signed contracts.",
+   "firstLabel": "New generation certified",
+   "sources": [
+    "s11",
+    "s12",
+    "s16"
+   ]
+  }
+ ],
+ "sources": {
+  "s1": {
+   "t": "Data centers, AI boom spurs new natural gas power plans in the US Southeast",
+   "p": "S&P Global",
+   "u": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/080726-data-centers-ai-boom-spurs-new-natural-gas-power-plans-in-the-us-southeast",
+   "d": "2026-08"
+  },
+  "s2": {
+   "t": "New Democratic regulators and Georgia Power",
+   "p": "Canary Media",
+   "u": "https://www.canarymedia.com/articles/politics/new-dem-regulators-georgia-power",
+   "d": "2026"
+  },
+  "s3": {
+   "t": "Louisiana regulators fast-track proposal tripling number of gas plants for Meta data center",
+   "p": "Union of Concerned Scientists",
+   "u": "https://www.ucs.org/about/news/louisiana-regulators-fast-track-7-gas-plant-proposal-meta-data-center",
+   "d": "2026-04"
+  },
+  "s4": {
+   "t": "Meta orders 10 gas-fired power plants for its Hyperion AI campus",
+   "p": "Fortune",
+   "u": "https://fortune.com/2026/03/27/meta-hyperion-10-gas-power-plants-louisiana-entergy/",
+   "d": "2026-03-27"
+  },
+  "s5": {
+   "t": "Entergy Louisiana announces a new agreement with Meta",
+   "p": "Entergy",
+   "u": "https://www.entergy.com/entergy-louisiana-announces-a-new-agreement-with-meta-that-will-deliver-an-additional-2b-in-customer-savings",
+   "d": "2026-03"
+  },
+  "s6": {
+   "t": "Louisiana regulators approve new Entergy infrastructure for $10B Meta data center",
+   "p": "S&P Global",
+   "u": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/082025-louisiana-regulators-approve-new-entergy-infrastructure-for-10-bil-meta-data-center",
+   "d": "2025-08-20"
+  },
+  "s7": {
+   "t": "Entergy Louisiana gets approval to build 3 new combined cycle plants for Meta",
+   "p": "Power Engineering",
+   "u": "https://www.power-eng.com/gas/combined-cycle/entergy-louisiana-gets-approval-to-build-3-new-combined-cycle-plants-to-power-huge-meta-data-center/",
+   "d": "2025-08"
+  },
+  "s8": {
+   "t": "Judge orders Meta to reveal withheld evidence behind Louisiana gas buildout",
+   "p": "Union of Concerned Scientists",
+   "u": "https://www.ucs.org/about/news/judge-orders-meta-explain-new-gas-demand-hyperscale-louisiana-data-center",
+   "d": "2026-07"
+  },
+  "s9": {
+   "t": "Meta project and Louisiana energy expansion costs",
+   "p": "The Lens",
+   "u": "https://thelensnola.org/2026/04/14/meta-project-evest-louisiana-energy-expansion-costs-entergy/",
+   "d": "2026-04-14"
+  },
+  "s11": {
+   "t": "PSC media advisory: Dec. 19 decision on Georgia Power certification",
+   "p": "Georgia PSC",
+   "u": "https://psc.ga.gov/site/assets/files/9176/media_advisory_dec_19_decision.pdf",
+   "d": "2025-12-19"
+  },
+  "s12": {
+   "t": "Georgia Power agrees bill deal to enable 9.9GW resource addition",
+   "p": "Energy-Storage.news",
+   "u": "https://www.energy-storage.news/georgia-power-agrees-electric-bill-deal-with-regulators-to-enable-9-9gw-resource-addition/",
+   "d": "2025"
+  },
+  "s13": {
+   "t": "Georgia's lame-duck utility commission OKs massive, pricey gas buildout",
+   "p": "Canary Media",
+   "u": "https://www.canarymedia.com/articles/utilities/georgias-lame-duck-utility-commission-oks-massive-pricey-gas-buildout",
+   "d": "2025-12"
+  },
+  "s14": {
+   "t": "Georgia regulators approve new billing rules for large energy users",
+   "p": "WABE",
+   "u": "https://www.wabe.org/georgia-regulators-approve-new-billing-rules-for-large-energy-users-amid-data-center-boom/",
+   "d": "2025-01"
+  },
+  "s15": {
+   "t": "PSC media advisory: data center rule",
+   "p": "Georgia PSC",
+   "u": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf",
+   "d": "2025-01-23"
+  },
+  "s16": {
+   "t": "Georgia Power deal to power OpenAI data center near Savannah is approved",
+   "p": "Atlanta Journal-Constitution",
+   "u": "https://ajc.com/business/2026/08/georgia-power-deal-to-power-openai-data-center-near-savannah-is-approved/",
+   "d": "2026-08"
+  },
+  "s17": {
+   "t": "OpenAI gets green light for 3.2GW power deal in Effingham County",
+   "p": "Data Center Dynamics",
+   "u": "https://www.datacenterdynamics.com/en/news/openai-gets-green-light-for-32gw-power-deal-to-supply-planned-data-center-in-effingham-county-georgia/",
+   "d": "2026-08"
+  },
+  "s18": {
+   "t": "OpenAI plans 3.2-gigawatt data center in Georgia",
+   "p": "Axios",
+   "u": "https://axios.com/2026/07/22/openai-savannah-georgia-data-center-project",
+   "d": "2026-07-22"
+  },
+  "s19": {
+   "t": "Democrats win control of Georgia's energy regulator",
+   "p": "Inside Climate News",
+   "u": "https://insideclimatenews.org/news/04112026/georgia-public-service-commission-democrat-majority/",
+   "d": "2026-11-04"
+  },
+  "s20": {
+   "t": "QTS Fayetteville and Georgia data center rankings",
+   "p": "Cleanview",
+   "u": "https://cleanview.co/data-centers/georgia/833/qts-fayetteville",
+   "d": "2026"
+  },
+  "s21": {
+   "t": "Regulators approve Dominion Energy rate increase",
+   "p": "Cardinal News",
+   "u": "https://cardinalnews.org/2025/11/26/regulators-approve-dominion-energy-rate-increase/",
+   "d": "2025-11-26"
+  },
+  "s22": {
+   "t": "SCC approves Chesterfield gas plant and Dominion rate hike, creates data center rate class",
+   "p": "Virginia Mercury",
+   "u": "https://virginiamercury.com/2025/11/25/scc-approves-chesterfield-gas-plant-and-dominion-rate-hike-creates-new-rate-class-for-data-centers/",
+   "d": "2025-11-25"
+  },
+  "s23": {
+   "t": "Virginia regulators approve new Dominion rates, assign more costs to data centers",
+   "p": "Inside Climate News",
+   "u": "https://insideclimatenews.org/news/07012026/virginia-regulators-approve-new-dominion-rates/",
+   "d": "2026-01"
+  },
+  "s24": {
+   "t": "Dominion Energy adds more than 5GW of contracted data center load",
+   "p": "Data Center Dynamics",
+   "u": "https://www.datacenterdynamics.com/en/news/dominion-energy-adds-more-than-5gw-of-contracted-data-center-load-to-its-pipeline/",
+   "d": "2026"
+  },
+  "s25": {
+   "t": "Dominion Energy Q1 2026 earnings call transcript",
+   "p": "The Motley Fool",
+   "u": "https://www.fool.com/earnings/call-transcripts/2026/05/01/dominion-d-q1-2026-earnings-call-transcript/",
+   "d": "2026-05-01"
+  },
+  "s26": {
+   "t": "Blackstone's QTS terminates Digital Gateway project in Virginia",
+   "p": "Virginia Lawyers Weekly",
+   "u": "https://valawyersweekly.com/2026/07/06/blackstones-qts-terminates-digital-gateway-project-virginia/",
+   "d": "2026-07-06"
+  },
+  "s27": {
+   "t": "Two stunning defeats shake Virginia's data center capital",
+   "p": "E&E News",
+   "u": "https://www.eenews.net/articles/two-stunning-defeats-shake-virginias-data-center-capital/",
+   "d": "2026-07"
+  },
+  "s28": {
+   "t": "Appalachian Power anticipates explosive growth in large customers",
+   "p": "Cardinal News",
+   "u": "https://cardinalnews.org/2026/07/31/appalachian-power-anticipates-explosive-growth-in-large-customers-primarily-data-centers/",
+   "d": "2026-07-31"
+  },
+  "s29": {
+   "t": "State regulators clear controversial Chesterfield peaker plant",
+   "p": "Virginia Mercury",
+   "u": "https://virginiamercury.com/2025/12/25/state-regulators-clear-controversial-chesterfield-peaker-plant/",
+   "d": "2025-12-25"
+  },
+  "s30": {
+   "t": "Duke Energy comes to an agreement on large-load tariff for data centers in NC",
+   "p": "WFAE",
+   "u": "https://www.wfae.org/energy-environment/2026-10-07/duke-energy-comes-to-an-agreement-on-long-sought-large-load-tariff-for-data-centers-in-north-carolina",
+   "d": "2026-10-07"
+  },
+  "s31": {
+   "t": "Duke Energy strikes deal with data center giants",
+   "p": "Axios Raleigh",
+   "u": "https://www.axios.com/local/raleigh/2026/10/07/duke-energy-agrees-on-new-rules-for-large-energy-users-like-data-centers",
+   "d": "2026-10-07"
+  },
+  "s32": {
+   "t": "Duke Energy proposes special rules for data centers in North Carolina",
+   "p": "Canary Media",
+   "u": "https://www.canarymedia.com/articles/data-centers/duke-energy-proposes-special-rules-for-data-centers-in-north-carolina",
+   "d": "2026-06"
+  },
+  "s33": {
+   "t": "New Duke Energy plan calls for more natural gas, new nuclear",
+   "p": "WUNC",
+   "u": "https://www.wunc.org/2025-10-01/new-duke-energy-plan-calls-for-more-natural-gas-new-nuclear-to-meet-rising-energy-demand",
+   "d": "2025-10-01"
+  },
+  "s34": {
+   "t": "NCUC issues carbon plan, pushing Duke's fossil fuel projects forward",
+   "p": "Sierra Club NC",
+   "u": "https://www.sierraclub.org/north-carolina/blog/2026/11/ncuc-issues-carbon-plan-pushing-duke-energy-s-expensive-fossil-fuel",
+   "d": "2026-11"
+  },
+  "s35": {
+   "t": "DAQ requires additional monitoring in final air permits for Amazon, Duke",
+   "p": "NC Dept. of Environmental Quality",
+   "u": "https://www.deq.nc.gov/news/press-releases/2026/08/28/ncdeqs-division-air-quality-requires-additional-monitoring-testing-final-air-quality-permits-amazon",
+   "d": "2026-08-28"
+  },
+  "s36": {
+   "t": "Amazon, Duke Energy diesel power plans for NC data center face legal pushback",
+   "p": "S&P Global",
+   "u": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/8/amazon-duke-energy-diesel-power-plans-for-nc-data-center-face-legal-pushback-104564092",
+   "d": "2026-08"
+  },
+  "s37": {
+   "t": "Public hearing planned for Amazon and Duke Energy project in Richmond County",
+   "p": "WUNC",
+   "u": "https://www.wunc.org/2026-06-29/public-hearing-planned-for-amazon-and-duke-energy-data-center-project-in-richmond-county",
+   "d": "2026-06-29"
+  },
+  "s38": {
+   "t": "SC's state-owned utility enacts higher rates for data centers, large users",
+   "p": "SC Daily Gazette",
+   "u": "https://scdailygazette.com/2025/04/25/sc-power-company-enacts-higher-rates-for-data-centers-large-users/",
+   "d": "2025-04-25"
+  },
+  "s39": {
+   "t": "Santee Cooper enacts new electricity rates for data centers",
+   "p": "Data Center Dynamics",
+   "u": "https://www.datacenterdynamics.com/en/news/south-carolina-utility-santee-cooper-enacts-new-electricity-rates-for-data-centers-and-other-large-loads/",
+   "d": "2025-04"
+  },
+  "s40": {
+   "t": "South Carolina regulators give green light to 2,180-MW gas-fired plant",
+   "p": "Industrial Info",
+   "u": "https://www.industrialinfo.com/iirenergy/industry-news/article/south-carolina-regulators-give-green-light-to-2180-mw-gas-fired-power-plant--359297",
+   "d": "2026"
+  },
+  "s41": {
+   "t": "Commentary: Who will pay to run the Colleton County data center?",
+   "p": "League of Women Voters SC",
+   "u": "https://my.lwv.org/node/70116",
+   "d": "2026"
+  },
+  "s42": {
+   "t": "South Carolina passes energy bill (H.3309)",
+   "p": "Southern Environmental Law Center",
+   "u": "https://www.selc.org/press-release/south-carolina-passes-energy-bill-that-benefits-utilities-at-expense-of-customers-property-owners/",
+   "d": "2025-05-07"
+  },
+  "s43": {
+   "t": "Santee Cooper's new energy plan",
+   "p": "Sierra Club",
+   "u": "https://www.sierraclub.org/press-releases/2026/10/santee-cooper-s-new-energy-plan-bad-news-south-carolina-customers",
+   "d": "2026-10"
+  },
+  "s44": {
+   "t": "Alabama's new data center rules still leave customers in the dark, critics say",
+   "p": "Inside Climate News",
+   "u": "https://insideclimatenews.org/news/23102026/alabamas-new-data-center-rules-still-leave-customers-in-the-dark-critics-say/",
+   "d": "2026-10-23"
+  },
+  "s45": {
+   "t": "Alabama Power, proposed data centers and utility bills",
+   "p": "Inside Climate News",
+   "u": "https://insideclimatenews.org/news/19082026/alabama-power-proposed-data-centers-utility-bills/",
+   "d": "2026-08-19"
+  },
+  "s46": {
+   "t": "Alabama Power gets approval to buy $622 million gas plant",
+   "p": "Inside Climate News",
+   "u": "https://insideclimatenews.org/news/05082025/alabama-power-lindsay-hill-natural-gas-plant/",
+   "d": "2025-08-05"
+  },
+  "s47": {
+   "t": "Alabama PSC adopts new review rules for large data center power contracts",
+   "p": "ABC 33/40",
+   "u": "https://abc3340.com/news/alabama-news/alabama-psc-adopts-new-review-rules-for-large-data-center-power-contracts",
+   "d": "2026-10"
+  },
+  "s48": {
+   "t": "Entergy says Amazon data centers will help Mississippians save; some experts fear otherwise",
+   "p": "Mississippi Free Press",
+   "u": "https://www.mississippifreepress.org/entergy-says-amazon-data-centers-will-help-mississippians-save-on-power-some-experts-fear-otherwise/",
+   "d": "2026"
+  },
+  "s49": {
+   "t": "We're investing now to power Mississippi's energy future",
+   "p": "Entergy Mississippi",
+   "u": "https://www.entergy.com/were-investing-now-to-power-mississippis-energy-future",
+   "d": "2026"
+  },
+  "s50": {
+   "t": "Amazon expands and Entergy Mississippi stands ready",
+   "p": "Entergy Mississippi",
+   "u": "https://www.entergy.com/amazon-expands-and-entergy-mississippi-stands-ready-to-deliver-benefits-for-all-our-customers",
+   "d": "2026-04"
+  },
+  "s51": {
+   "t": "Tech leader xAI investing more than $20 billion in Southaven",
+   "p": "Office of Gov. Tate Reeves",
+   "u": "https://governorreeves.ms.gov/tech-leader-xai-investing-more-than-20-billion-in-southaven/",
+   "d": "2026-01"
+  },
+  "s52": {
+   "t": "xAI Memphis updates",
+   "p": "xAI",
+   "u": "https://x.ai/memphis/updates",
+   "d": "2026"
+  },
+  "s53": {
+   "t": "60-day notice of intent to sue xAI (Southaven)",
+   "p": "Earthjustice",
+   "u": "https://earthjustice.org/document/60-day-notice-of-intent-to-sue-xai-southaven-mississippi",
+   "d": "2026-02"
+  },
+  "s54": {
+   "t": "TVA approves power increase for xAI",
+   "p": "WSMV",
+   "u": "https://www.wsmv.com/2026/02/12/tva-approves-power-increase-xai/",
+   "d": "2026-02-12"
+  },
+  "s55": {
+   "t": "Behind-the-meter data centers: Colossus",
+   "p": "Cleanview",
+   "u": "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/colossus",
+   "d": "2026"
+  },
+  "s56": {
+   "t": "xAI's gas turbine facility gets halfway to 1-gigawatt goal",
+   "p": "Tom's Hardware",
+   "u": "https://tomshardware.com/tech-industry/xai-pushes-power-strategy-towards-1gw-ai-factory",
+   "d": "2026"
+  },
+  "s57": {
+   "t": "TVA Board press release, Aug. 20, 2026",
+   "p": "TVA",
+   "u": "https://s205.q4cdn.com/318912997/files/doc_news/2026/Aug/20/20260820-TVA-Board-Press-Release_FINAL.pdf",
+   "d": "2026-08-20"
+  },
+  "s58": {
+   "t": "TVA will consider a new electricity rate for data centers",
+   "p": "WPLN",
+   "u": "https://wpln.org/post/tva-will-consider-a-new-electricity-rate-for-data-centers-this-week/",
+   "d": "2026-08"
+  },
+  "s59": {
+   "t": "'Historic gas build' drives TVA's strategy",
+   "p": "Power Engineering",
+   "u": "https://www.power-eng.com/business/historic-gas-build-drives-tvas-strategy-as-utility-sets-new-load-records/",
+   "d": "2026"
+  },
+  "s60": {
+   "t": "TVA welcomes data centers, but at a price",
+   "p": "WFAE",
+   "u": "https://www.wfae.org/2026-08-25/tva-welcomes-data-centers-but-at-a-price",
+   "d": "2026-08-25"
+  },
+  "s61": {
+   "t": "PSC order, Case 2025-00045 (LG&E/KU generation)",
+   "p": "Kentucky PSC",
+   "u": "https://psc.ky.gov/pscscf/2025%20Cases/2025-00045/20251028_PSC_ORDER.pdf",
+   "d": "2025-10-28"
+  },
+  "s62": {
+   "t": "LG&E and KU receive approval on plans to meet Kentucky's growing energy needs",
+   "p": "LG&E and KU",
+   "u": "https://lge-ku.com/newsroom/press-releases/2025/10/30/lge-and-ku-receive-approval-plans-meet-kentuckys-growing-energy",
+   "d": "2025-10-30"
+  },
+  "s63": {
+   "t": "LG&E says $3B expansion will protect ratepayers; others are doubtful",
+   "p": "WKMS",
+   "u": "https://www.wkms.org/2025-08-28/lg-e-says-3b-expansion-will-protect-kentucky-ratepayers-from-data-center-costs-others-are-doubtful",
+   "d": "2025-08-28"
+  },
+  "s64": {
+   "t": "Google will pay $716M for data center power",
+   "p": "Axios NW Arkansas",
+   "u": "https://www.axios.com/local/nw-arkansas/2026/09/01/google-pay-716-million-data-center-power",
+   "d": "2026-09-01"
+  },
+  "s65": {
+   "t": "Entergy, Google announce second phase of partnership",
+   "p": "Talk Business & Politics",
+   "u": "https://talkbusiness.net/2026/10/entergy-google-announce-second-phase-partnership/",
+   "d": "2026-10"
+  },
+  "s66": {
+   "t": "Arkansas utility seeks approval of 1.4GWh hybrid BESS with Google support",
+   "p": "Energy-Storage.news",
+   "u": "https://www.energy-storage.news/arkansas-utility-seeks-approval-of-1-4gwh-hybrid-bess-with-financial-support-from-google-as-part-of-data-centre-deal/",
+   "d": "2026"
+  },
+  "s67": {
+   "t": "Entergy makes progress on Arkansas data center",
+   "p": "Utility Dive",
+   "u": "https://www.utilitydive.com/news/entergy-makes-progress-on-arkansas-data-center-reports-strong-q3-sales/873873/",
+   "d": "2026-10"
+  },
+  "s68": {
+   "t": "Jefferson Power Station",
+   "p": "Entergy Arkansas",
+   "u": "https://www.entergy.com/jefferson-power-station-powering-arkansas-today-and-into-the-next-generation",
+   "d": "2026"
+  },
+  "s69": {
+   "t": "PUCT sets financial commitments for data center interconnection",
+   "p": "White & Case",
+   "u": "https://www.whitecase.com/insight-alert/puct-sets-financial-commitments-data-center-interconnection-governor-pauses-permit",
+   "d": "2026-09"
+  },
+  "s70": {
+   "t": "Bill analysis, SB 6 (89th Legislature)",
+   "p": "Texas Legislature",
+   "u": "https://capitol.texas.gov/tlodocs/89R/analysis/html/SB00006H.htm",
+   "d": "2025"
+  },
+  "s71": {
+   "t": "ERCOT puts Texas AI megawatts to the test",
+   "p": "Data Center Frontier",
+   "u": "https://www.datacenterfrontier.com/energy/article/55401760/ercot-puts-texas-ai-megawatts-to-the-test",
+   "d": "2026"
+  },
+  "s73": {
+   "t": "OpenAI Stargate Abilene (directory)",
+   "p": "Epoch AI",
+   "u": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene",
+   "d": "2026-07"
+  },
+  "s74": {
+   "t": "Behind-the-meter data centers: Stargate Abilene",
+   "p": "Cleanview",
+   "u": "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/stargate-abilene",
+   "d": "2026"
+  },
+  "s75": {
+   "t": "Behind-the-meter data centers: Fermi America",
+   "p": "Cleanview",
+   "u": "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/fermi-america",
+   "d": "2026"
+  },
+  "s76": {
+   "t": "Fermi secures preliminary approval for 6GW of gas generation",
+   "p": "Data Center Dynamics",
+   "u": "https://www.datacenterdynamics.com/en/news/fermi-secures-preliminary-approval-for-6gw-of-natural-gas-generation-at-up-to-11gw-campus-in-amarillo-texas/",
+   "d": "2025"
+  },
+  "s77": {
+   "t": "El Paso Meta data center natural gas power plant",
+   "p": "Texas Tribune",
+   "u": "https://www.texastribune.org/2026/01/26/texas-el-paso-meta-data-center-natural-gas-power-plant/",
+   "d": "2026-01-26"
+  },
+  "s78": {
+   "t": "Texas electric utility only considered gas to power $10 billion Meta data center",
+   "p": "San Antonio Current / Inside Climate News",
+   "u": "https://www.sacurrent.com/news/texas-news/texas-electric-utility-only-considered-gas-to-power-10-billion-meta-data-center/",
+   "d": "2026"
+  },
+  "s79": {
+   "t": "Google's investment in Texas",
+   "p": "Google",
+   "u": "https://blog.google/inside-google/company-announcements/google-american-innovation-texas/",
+   "d": "2025-11-14"
+  },
+  "s80": {
+   "t": "Google launches 1-GW-plus co-located data center and generation complex",
+   "p": "POWER Magazine",
+   "u": "https://www.powermag.com/google-launches-1-gw-plus-co-located-data-center-and-generation-complex-in-texas-panhandle/",
+   "d": "2026"
+  },
+  "s81": {
+   "t": "Google's Texas data centers",
+   "p": "Texas Tribune",
+   "u": "https://www.texastribune.org/2025/11/14/texas-google-data-centers-ai/",
+   "d": "2025-11-14"
+  },
+  "s82": {
+   "t": "OG&E announces landmark contract with Google",
+   "p": "OG&E",
+   "u": "https://ogeenergy.gcs-web.com/node/45666",
+   "d": "2026-04"
+  },
+  "s83": {
+   "t": "OG&E proposes new data center agreement",
+   "p": "KGOU",
+   "u": "https://www.kgou.org/energy/2026-06-18/og-e-proposes-new-data-center-agreement-intended-to-prevent-residential-utility-cost-spikes",
+   "d": "2026-06-18"
+  },
+  "s84": {
+   "t": "Stitt signs bill to prevent higher utility costs from data centers",
+   "p": "KGOU",
+   "u": "https://www.kgou.org/energy/2026-05-13/stitt-signs-bill-to-prevent-higher-utility-costs-from-data-centers-into-law",
+   "d": "2026-05-13"
+  },
+  "s85": {
+   "t": "Oklahoma regulators approve PSO rate hike, new data center tariff",
+   "p": "GCN",
+   "u": "https://gcn.com/?p=23300",
+   "d": "2026-11"
+  },
+  "s86": {
+   "t": "Google investment in Pryor reaches $3 billion",
+   "p": "Oklahoma Dept. of Commerce",
+   "u": "https://www.okcommerce.gov/google-investment-in-pryor-okla-reaches-3-billion/",
+   "d": "2025"
+  },
+  "s87": {
+   "t": "Q&A with FPL President on data center growth and customer protections",
+   "p": "FPL",
+   "u": "https://newsroom.fpl.com/Q-A-with-FPL-President-on-expected-data-center-growth-and-the-companys-new-customer-protections",
+   "d": "2026"
+  },
+  "s88": {
+   "t": "FPL tells regulators rate structure complies with data center law",
+   "p": "WUSF",
+   "u": "https://www.wusf.org/politics-issues/2026-10-04/fpl-tells-regulators-rate-structure-complies-with-data-center-law",
+   "d": "2026-10-04"
+  },
+  "s89": {
+   "t": "FPL electric tariff, Section 9 (index)",
+   "p": "FPL",
+   "u": "https://www.fpl.com/rates/pdf/electric-tariff-section9.pdf",
+   "d": "2026"
+  },
+  "s90": {
+   "t": "Southern Co. Q3 2026 earnings call highlights",
+   "p": "GuruFocus",
+   "u": "https://www.gurufocus.com/news/9177976",
+   "d": "2026-11"
+  },
+  "s91": {
+   "t": "Southern large-load pipeline reaches 50 GW",
+   "p": "Utility Dive",
+   "u": "https://www.utilitydive.com/news/southern-large-load-pipeline-50-gw-mid-2030/804374/",
+   "d": "2025"
+  },
+  "s92": {
+   "t": "Carbon dioxide emissions coefficients",
+   "p": "U.S. EIA",
+   "u": "https://www.eia.gov/environment/emissions/co2_vol_mass.php",
+   "d": "reference"
+  },
+  "s93": {
+   "t": "Average heat rates by prime mover and energy source",
+   "p": "U.S. EIA",
+   "u": "https://www.eia.gov/electricity/annual/html/epa_08_01.html",
+   "d": "reference"
+  },
+  "s94": {
+   "t": "Greenhouse gas equivalencies calculator",
+   "p": "U.S. EPA",
+   "u": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator",
+   "d": "reference"
+  },
+  "s95": {
+   "t": "Capacity factors for utility-scale generators",
+   "p": "U.S. EIA",
+   "u": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_a",
+   "d": "reference"
+  },
+  "s97": {
+   "t": "Advocates appeal LPSC decision on Meta data center",
+   "p": "Earthjustice",
+   "u": "https://earthjustice.org/press/2026/advocates-appeal-louisiana-pscs-arbitrary-and-capricious-decision-to-let-meta-off-the-hook-for-its-data-center-project",
+   "d": "2026"
+  },
+  "s98": {
+   "t": "Google Pryor",
+   "p": "Cleanview",
+   "u": "https://cleanview.co/data-centers/oklahoma/google-pryor-357",
+   "d": "2026"
+  },
+  "s100": {
+   "t": "Texas ERCOT data center energy grid",
+   "p": "Texas Tribune",
+   "u": "https://www.texastribune.org/2026/06/17/texas-ercot-data-center-energy-grid/",
+   "d": "2026-06-17"
+  },
+  "s102": {
+   "t": "Microsoft Texas data center at former OpenAI partner's site",
+   "p": "Fortune",
+   "u": "https://fortune.com/2026/03/27/microsoft-texas-data-center-open-ai-former-partner-cloud-provider/",
+   "d": "2026-03-27"
+  },
+  "s103": {
+   "t": "Musk's Colossus fully operational; phase 2 to consume 300 MW",
+   "p": "Tom's Hardware",
+   "u": "https://www.tomshardware.com/tech-industry/artificial-intelligence/musks-colossus-is-fully-operational-with-200-000-gpus-backed-by-tesla-batteries-phase-2-to-consume-300-mw-enough-to-power-300-000-homes",
+   "d": "2025"
+  },
+  "s104": {
+   "t": "xAI gets go-ahead for 41 natural gas turbines in Mississippi",
+   "p": "Data Center Dynamics",
+   "u": "https://www.datacenterdynamics.com/news/musks-xai-gets-go-ahead-for-41-natural-gas-turbines-in-mississippi-to-power-colossus-data-centers/",
+   "d": "2026-03"
+  },
+  "s105": {
+   "t": "OpenAI Stargate: where the US sites stand",
+   "p": "Epoch AI",
+   "u": "https://epoch.ai/blog/openai-stargate-where-the-us-sites-stand",
+   "d": "2026"
+  },
+  "s106": {
+   "t": "PW Digital Gateway",
+   "p": "Prince William County",
+   "u": "https://www.pwcva.gov/department/planning-office/pw-digital-gateway",
+   "d": "2026"
+  },
+  "s107": {
+   "t": "Second major Virginia data center project dies",
+   "p": "Data Center Knowledge",
+   "u": "https://www.datacenterknowledge.com/data-center-site-selection/second-major-virginia-data-center-project-dies-raising-ai-site-selection-stakes",
+   "d": "2026-07"
+  },
+  "s109": {
+   "t": "Data centers in Georgia",
+   "p": "Georgia Power",
+   "u": "https://www.georgiapower.com/datacenters",
+   "d": "2026"
+  },
+  "s110": {
+   "t": "Fort Meade is one step closer to building Florida's first hyperscale AI data center",
+   "p": "WUSF / WLRN",
+   "u": "https://www.wusf.org/environment/2026-04-08/fort-meade-is-one-step-closer-to-building-floridas-first-hysperscale-ai-data-center",
+   "d": "2026-04-08"
+  },
+  "s111": {
+   "t": "Fort Meade data center approved despite residents' concerns",
+   "p": "Spectrum News",
+   "u": "https://spectrumlocalnews.com/tampa/news/2026/04/15/fort-meade-data-center-approved-despite-residents-concerns",
+   "d": "2026-04-15"
+  },
+  "s112": {
+   "t": "Florida's commerce secretary comes out strongly against proposed AI data center",
+   "p": "WUSF",
+   "u": "https://wusf.org/text/economy-business/2026-04-20/florida-commerce-secretary-opposes-proposed-ai-data-center",
+   "d": "2026-04-20"
+  },
+  "s113": {
+   "t": "DeSoto County fast-tracked data center project, now commissioners may hit pause",
+   "p": "WUSF",
+   "u": "https://wusf.org/text/politics-issues/2026-06-20/desoto-county-fast-tracked-data-center-project-now-commissioners-may-hit-pause",
+   "d": "2026-06-20"
+  },
+  "s114": {
+   "t": "Developers push massive data center complex in DeSoto County amid backlash",
+   "p": "WGCU",
+   "u": "https://www.wgcu.org/government-politics/2026-05-22/developers-push-massive-data-center-complex-in-desoto-county-amid-backlash",
+   "d": "2026-05-22"
+  },
+  "s115": {
+   "t": "DCIP DeSoto County AI Data Center",
+   "p": "Cleanview",
+   "u": "https://www.cleanview.co/data-centers/florida/dcip-desoto-county-ai-data-center-827",
+   "d": "2026"
+  },
+  "s116": {
+   "t": "Palm Beach County rejects controversial Project Tango AI data center",
+   "p": "WLRN",
+   "u": "https://www.wlrn.org/government-politics/2026-07-16/project-tango-ai-data-center-palm-beach-rejected",
+   "d": "2026-07-16"
+  },
+  "s117": {
+   "t": "Palm Beach County pauses large data centers with one-year moratorium",
+   "p": "CBS12",
+   "u": "https://cbs12.com/news/local/story/palm-beach-county-pauses-large-ai-data-centers-one-year-moratorium-smaller-project-tango-plan-remains-approved",
+   "d": "2026-07"
+  },
+  "s118": {
+   "t": "LG&E announces first major data center electric customer",
+   "p": "LG&E and KU",
+   "u": "https://lge-ku.com/newsroom/press-releases/2025/01/16/lge-announces-first-major-data-center-electric-customer",
+   "d": "2025-01-16"
+  },
+  "s119": {
+   "t": "PowerHouse plans 400MW data center campus in Louisville",
+   "p": "Data Center Dynamics",
+   "u": "https://datacenterdynamics.com/en/news/powerhouse-plans-400mw-data-center-campus-in-louisville-kentucky",
+   "d": "2025-01"
+  },
+  "s120": {
+   "t": "Meta named as company behind 3,000-acre data center project in Mason County",
+   "p": "Data Center Dynamics",
+   "u": "https://datacenterdynamics.com/en/news/meta-named-as-company-behind-3000-acre-data-center-project-in-mason-county-kentucky",
+   "d": "2026-10"
+  },
+  "s121": {
+   "t": "Mason County gives final approval on rezoning properties for data center construction",
+   "p": "WEKU",
+   "u": "https://www.weku.org/the-commonwealth/2026-05-26/mason-county-gives-final-approval-on-rezoning-properties-for-data-center-construction",
+   "d": "2026-05-26"
+  },
+  "s122": {
+   "t": "PSC order, Case 2025-00140 (EKPC large-load tariff)",
+   "p": "Kentucky PSC",
+   "u": "https://psc.ky.gov/PSCSCF/2025%20cases/2025-00140/20251030_PSC_ORDER.pdf",
+   "d": "2025-10-30"
+  },
+  "s123": {
+   "t": "Mason County approves 40-year tax deal for Meta's 400MW Kentucky campus",
+   "p": "Baxtel",
+   "u": "https://baxtel.com/news/mason-county-approves-40-year-tax-deal-for-meta-s-400mw-kentucky-campus",
+   "d": "2026-10"
+  },
+  "s124": {
+   "t": "Would data centers lower rates? Not immediately, PSC is told",
+   "p": "WKMS",
+   "u": "https://www.wkms.org/energy/2026-03-11/would-data-centers-lower-rates-not-immediately-psc-is-told",
+   "d": "2026-03-11"
+  },
+  "s125": {
+   "t": "Meta to expand Tennessee data center campus",
+   "p": "Data Center Dynamics",
+   "u": "https://datacenterdynamics.com/en/news/meta-to-expand-tennessee-data-center-campus",
+   "d": "2025"
+  },
+  "s126": {
+   "t": "Meta Gallatin (directory)",
+   "p": "Epoch AI",
+   "u": "https://epoch.ai/data/ai-data-centers/directory/meta-gallatin",
+   "d": "2026-07-25"
+  },
+  "s127": {
+   "t": "Amazon selects Louisiana for $12 billion data center campuses",
+   "p": "Louisiana Economic Development",
+   "u": "https://opportunitylouisiana.gov/news/amazon-selects-louisiana-for-12-billion-data-center-campuses-in-major-u-s-expansion",
+   "d": "2026-02"
+  },
+  "s128": {
+   "t": "Amazon grows northwest Louisiana planned investment to $18 billion",
+   "p": "Louisiana Economic Development",
+   "u": "https://www.opportunitylouisiana.gov/news/amazon-grows-northwest-louisiana-planned-investment-to-18-billion-with-new-shreveport-campus",
+   "d": "2026"
+  },
+  "s129": {
+   "t": "Amazon says it will limit water use, pay for power at NW Louisiana data centers",
+   "p": "WAFB",
+   "u": "https://www.wafb.com/2026/02/24/amazon-says-it-will-limit-water-use-pay-power-12-billion-nw-louisiana-data-centers/",
+   "d": "2026-02-24"
+  },
+  "s130": {
+   "t": "$6 billion data center to locate near Little Rock",
+   "p": "Talk Business & Politics",
+   "u": "https://talkbusiness.net/2026/01/6-billion-data-center-to-locate-near-little-rock/",
+   "d": "2026-01"
+  },
+  "s131": {
+   "t": "Arkansas lands $6B data center deal",
+   "p": "Axios NW Arkansas",
+   "u": "https://www.axios.com/local/nw-arkansas/2026/01/12/arkansas-lands-6b-data-center-deal",
+   "d": "2026-01-12"
+  },
+  "s132": {
+   "t": "$26B in data-center builds move forward in Arkansas, Mississippi",
+   "p": "ENR",
+   "u": "https://www.enr.com/articles/62325-26b-in-datacenter-builds-move-forward-in-arkansas-mississippi",
+   "d": "2026"
+  },
+  "s133": {
+   "t": "Governor Ivey announces Meta plans $800 million data center in Montgomery",
+   "p": "Office of Gov. Kay Ivey",
+   "u": "https://governor.alabama.gov/newsroom/2024/05/governor-ivey-announces-meta-plans-to-build-800-million-next-generation-data-center-in-montgomery/",
+   "d": "2024-05"
+  },
+  "s134": {
+   "t": "Meta Montgomery (directory)",
+   "p": "Epoch AI",
+   "u": "https://epoch.ai/data/ai-data-centers/directory/meta-montgomery",
+   "d": "2026"
+  },
+  "s135": {
+   "t": "Alabama regulators approve rate freeze and two solar projects for a Meta data center",
+   "p": "Inside Climate News",
+   "u": "https://insideclimatenews.org/news/03122025/alabama-public-service-commission-approves-rate-freeze-data-center-solar-projects/",
+   "d": "2025-12-03"
+  },
+  "s136": {
+   "t": "QTS Richmond",
+   "p": "Cleanview",
+   "u": "https://cleanview.co/data-centers/virginia/qts-richmond-200",
+   "d": "2026"
+  },
+  "s137": {
+   "t": "Data centers in Virginia",
+   "p": "Cleanview",
+   "u": "https://cleanview.co/public/data-centers/virginia",
+   "d": "2026"
+  },
+  "s138": {
+   "t": "Google's investment in South Carolina",
+   "p": "Google",
+   "u": "https://blog.google/company-news/inside-google/company-announcements/google-american-innovation-south-carolina/",
+   "d": "2025-10"
+  },
+  "s139": {
+   "t": "Google to invest $9 billion in Berkeley & Dorchester counties",
+   "p": "ABC News 4",
+   "u": "https://abcnews4.com/news/business-news/google-to-invest-9-billion-in-south-carolina-for-cloud-and-ai-expansion-business-wciv-abc-news-4-10-13-2025",
+   "d": "2025-10-13"
+  },
+  "s140": {
+   "t": "Meeting the (planned) moment: TVA, data centers and power demand",
+   "p": "Industrial Info",
+   "u": "https://www.industrialinfo.com/iirenergy/industry-news/article/meeting-the-planned-moment-tva-data-centers-and-power-demand-in-southeast-us--359626",
+   "d": "2026"
+  }
+ }
+}

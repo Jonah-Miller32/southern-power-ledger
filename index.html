@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Who is powering the South's data centers, and who pays for it? A tracker of projects, regulators, power plants and large-load rate rules across 13 Southern states.">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+<title>Southern Power Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+/* Layout: one continuous scroll story. A slim sticky bar tracks progress; full-bleed photo bands separate chapters; content sits on a 12-col 1200px grid with hairline rules instead of cards. */
+:root{
+  color-scheme:dark;
+  --bg:#060D18; --bg2:#0A1424; --panel:#0D192C; --ink:#EAF0F8; --muted:#94A4BA; --faint:#5E6E86;
+  --line:rgba(150,175,210,.16); --line2:rgba(150,175,210,.08);
+  --accent:#5AA2FF; --accent-dim:rgba(90,162,255,.14);
+  --st-announced:#8D9BB0; --st-contracted:#F2B45A; --st-construction:#A99CFF; --st-operating:#5FD08F; --st-cancelled:#4F5E75;
+  --f-gas:#E0A06A; --f-gas2:#F0C99C; --f-gas3:#C07A45; --f-diesel:#A9AEB8; --f-nuclear:#B9ABFF; --f-solar:#F6CB4F; --f-battery:#5CD0E8; --f-grid:#566782;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --nav:52px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(2.4rem,6.2vw,5rem);font-weight:600;letter-spacing:-.04em}
+h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.035em}
+h3{font-size:1.15rem;letter-spacing:-.015em;line-height:1.3}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.tnum{font-variant-numeric:tabular-nums}
+.measure{max-width:62ch}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;height:var(--nav);background:rgba(6,13,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-size:.95rem}
+.brand:hover{text-decoration:none}
+.brand svg{flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.links::-webkit-scrollbar{display:none}
+.links a{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--muted);padding:6px 10px;white-space:nowrap;border-radius:3px}
+.links a:hover{color:var(--ink);text-decoration:none;background:var(--line2)}
+.links a.on{color:var(--ink);background:var(--accent-dim)}
+.progress{position:absolute;left:0;bottom:-1px;height:1px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
+@media (max-width:760px){.brand span{display:none}.nav .wrap{gap:12px}.links{margin-left:0}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero .photo{position:absolute;inset:-6% 0 0 0;background:url("img/racks.webp") center 40%/cover no-repeat;filter:saturate(.75) brightness(.55);z-index:-3;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  linear-gradient(180deg,rgba(6,13,24,.35) 0%,rgba(6,13,24,.72) 55%,var(--bg) 100%),
+  linear-gradient(90deg,rgba(6,13,24,.92) 0%,rgba(6,13,24,.55) 55%,rgba(6,13,24,.25) 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+.hero .wrap{padding-block:clamp(72px,12vw,140px) 48px;display:grid;gap:28px}
+.hero .kicker{display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--st-operating);box-shadow:0 0 0 0 rgba(95,208,143,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(95,208,143,.55)}70%{box-shadow:0 0 0 9px rgba(95,208,143,0)}100%{box-shadow:0 0 0 0 rgba(95,208,143,0)}}
+.hero h1{max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{font-size:clamp(1.02rem,1.6vw,1.2rem);color:#C3CEDD;max-width:58ch;line-height:1.55}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;letter-spacing:.03em;padding:11px 16px;border:1px solid var(--line);color:var(--ink);background:rgba(13,25,44,.6);border-radius:3px;cursor:pointer}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);color:#04101F;border-color:var(--accent);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
+.stat{padding:20px 20px 4px 0;display:grid;gap:6px;align-content:start}
+.stat + .stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat .v{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1}
+.stat .v small{font-size:.42em;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:4px}
+.stat .l{font-size:.84rem;color:var(--muted);line-height:1.45}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){padding-left:0;border-left:none}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ticker */
+.ticker{border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap;position:relative}
+.ticker .track{display:inline-flex;gap:48px;padding:12px 0;animation:tick 70s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker span{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.ticker b{color:var(--ink);font-weight:500;margin-right:8px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+
+/* ---------- chapters ---------- */
+.chapter{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(--line);scroll-margin-top:var(--nav)}
+.chead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.chead .num{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.06em;display:block;margin-bottom:14px}
+.chead p{color:var(--muted);font-size:1.05rem;max-width:58ch}
+@media (max-width:860px){.chead{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+.rv{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv:not(.in){transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){.rv{transition:none}.js .rv:not(.in){transform:none}}
+
+/* status markers */
+.st{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;background:currentColor;flex:none}
+.st-announced{color:var(--st-announced)}.st-announced::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-contracted{color:var(--st-contracted)}.st-construction{color:var(--st-construction)}.st-operating{color:var(--st-operating)}
+.st-cancelled{color:var(--st-cancelled)}.st-cancelled::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.cite{font-family:var(--mono);font-size:.66rem;color:var(--accent);padding:0 3px;margin-left:2px;vertical-align:2px;border:1px solid var(--accent-dim);border-radius:2px;white-space:nowrap}
+.cite:hover{text-decoration:none;background:var(--accent-dim)}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0;border:1px solid var(--line)}
+@media (max-width:960px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:radial-gradient(ellipse at 40% 40%,rgba(90,162,255,.07),transparent 65%),var(--bg2);border-right:1px solid var(--line);min-width:0}
+@media (max-width:960px){.mapbox{border-right:none;border-bottom:1px solid var(--line)}}
+.mapbox svg{display:block;width:100%;height:auto}
+.maptools{display:flex;flex-wrap:wrap;gap:6px;padding:14px;border-bottom:1px solid var(--line)}
+.tg{font-family:var(--mono);font-size:.72rem;padding:5px 10px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tg[aria-pressed="true"]{color:var(--ink);border-color:rgba(150,175,210,.4);background:var(--line2)}
+.tg[aria-pressed="false"]{opacity:.5}
+.tg i{width:8px;height:8px;display:block}
+.state-shape{fill:#0E1B2E;stroke:rgba(150,175,210,.18);stroke-width:.7;transition:fill .2s}
+.state-shape.south{fill:#13233B;stroke:rgba(150,175,210,.38);cursor:pointer}
+.state-shape.south:hover{fill:#1A2F4E}
+.state-shape.sel{fill:#1B355C;stroke:var(--accent);stroke-width:1.2}
+.state-lbl{font-family:var(--mono);font-size:10px;fill:rgba(200,215,235,.55);pointer-events:none;letter-spacing:.05em}
+.dot{cursor:pointer;transition:r .2s}
+.dot-ring{fill:none;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ring 2.8s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@media (prefers-reduced-motion:reduce){.dot-ring{display:none}}
+.tip{position:absolute;pointer-events:none;background:rgba(10,20,36,.96);border:1px solid var(--line);padding:10px 12px;min-width:200px;max-width:260px;font-size:.82rem;line-height:1.4;transform:translate(-50%,calc(-100% - 14px));z-index:3}
+.tip b{display:block;font-weight:600;font-size:.9rem}
+.mapnote{position:absolute;left:14px;bottom:10px;font-family:var(--mono);font-size:.66rem;color:var(--faint)}
+.sizekey{position:absolute;right:14px;bottom:10px;display:flex;align-items:flex-end;gap:10px;font-family:var(--mono);font-size:.66rem;color:var(--faint)}
+.sizekey span{display:grid;justify-items:center;gap:4px}
+@media (max-width:600px){.sizekey,.mapnote{display:none}}
+.sizekey i{display:block;border:1px solid var(--faint);border-radius:50%}
+.statepanel{padding:22px;display:grid;gap:18px;align-content:start;min-width:0}
+.statepanel h3{font-size:1.6rem;letter-spacing:-.03em}
+.kv{display:grid;gap:12px}
+.kv div{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.kv dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.kv dd{margin:0;font-size:.92rem}
+.diff{border-left:2px solid var(--st-contracted);padding:2px 0 2px 14px;font-size:.88rem}
+.diff b{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--st-contracted);font-weight:500;margin-bottom:4px}
+.statebar{display:flex;flex-wrap:wrap;gap:4px;padding:14px;border-top:1px solid var(--line);grid-column:1 / -1}
+.statebar button{font-family:var(--mono);font-size:.74rem;padding:6px 9px;background:transparent;border:1px solid var(--line);color:var(--muted);cursor:pointer;border-radius:2px;position:relative}
+.statebar button[aria-pressed="true"]{color:#04101F;background:var(--accent);border-color:var(--accent)}
+.statebar button.diffmark::after{content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;background:var(--st-contracted)}
+
+/* photo bands */
+.band{position:relative;height:clamp(300px,52vw,560px);overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.band .ph{position:absolute;inset:-12% 0;background-size:cover;background-position:center;filter:saturate(.7) brightness(.6);z-index:-2;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(6,13,24,.15) 28%,rgba(6,13,24,.2) 70%,var(--bg) 100%)}
+.band .wrap{height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.band .big{font-size:clamp(2.6rem,8vw,6.5rem);font-weight:500;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
+.band .big small{font-size:.32em;letter-spacing:-.01em;color:var(--muted);font-weight:400;display:block;margin-top:14px;max-width:34ch;line-height:1.35}
+.band .credit{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:10px;font-family:var(--mono);font-size:.62rem;color:rgba(200,215,235,.5)}
+
+/* bars */
+.fuelgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;margin-bottom:56px}
+@media (max-width:900px){.fuelgrid{grid-template-columns:minmax(0,1fr);gap:32px}}
+.hbars{display:grid;gap:14px}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:.88rem}
+.hbar .t{display:flex;height:10px;grid-column:1 / -1;background:var(--line2)}
+.hbar .t span{height:100%;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .hbars:not(.in) .t span{transform:scaleX(.04)}
+@media (prefers-reduced-motion:reduce){.js .hbars:not(.in) .t span{transform:none}}
+.hbar .n{font-family:var(--mono);font-size:.82rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px}
+.bigfig{display:grid;gap:4px;padding:20px 0;border-top:1px solid var(--line)}
+.bigfig .v{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.bigfig .v small{font-size:.38em;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:6px}
+
+/* filters & tables */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.filters select,.filters input{font-family:var(--mono);font-size:.76rem;padding:8px 10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:2px}
+.count{font-family:var(--mono);font-size:.72rem;color:var(--faint);margin-left:auto}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-family:var(--mono);font-weight:500;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);background:var(--bg2);position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(90,162,255,.04)}
+td.r,th.r{text-align:right}
+.gap{color:var(--faint);font-style:italic}
+.tariff td:first-child,.tariff th:first-child{position:sticky;left:0;z-index:1;background:var(--bg2);min-width:190px;border-right:1px solid var(--line2)}
+.tariff td{min-width:180px}
+.sw{display:inline-block;width:8px;height:8px;margin-right:8px}
+
+/* pays explainer */
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px}
+.terms div{padding:20px 20px 20px 0;display:grid;gap:6px}
+.terms div + div{padding-left:20px;border-left:1px solid var(--line)}
+@media (max-width:820px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}.terms div:nth-child(3){padding-left:0;border-left:none}.terms div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* scrolly */
+.scrolly{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+.sticky{position:sticky;top:calc(var(--nav) + 32px);border:1px solid var(--line);background:var(--bg2);padding:28px;display:grid;gap:22px;min-width:0}
+.steps{display:grid;gap:0}
+.step{min-height:62vh;display:flex;align-items:center;padding-block:24px}
+.step .inner{border-left:1px solid var(--line);padding:6px 0 6px 22px;display:grid;gap:10px;transition:border-color .3s,opacity .3s;opacity:.45}
+.step.on .inner{border-color:var(--accent);opacity:1}
+.step .mini{display:none}
+@media (max-width:900px){.scrolly{grid-template-columns:minmax(0,1fr)}.sticky{display:none}.step{min-height:0}.step .inner{opacity:1}.step .mini{display:grid;gap:12px;margin-top:8px}}
+.frows{display:grid;gap:16px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:.86rem}
+.frow .bar{grid-column:1 / -1;height:14px;background:var(--line2);position:relative}
+.frow .bar span{position:absolute;inset:0 auto 0 0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.frow .val{font-family:var(--mono);font-size:.82rem}
+.ratio{font-size:clamp(3rem,7vw,5.2rem);font-weight:500;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+
+/* project index */
+.plist{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1.1fr) 24px;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left;width:100%}
+.prow:hover{background:rgba(90,162,255,.04)}
+.prow:hover .arr{color:var(--accent);transform:translateX(3px)}
+.prow .nm{font-weight:550;font-size:1rem;letter-spacing:-.01em}
+.prow .sub{font-size:.8rem;color:var(--muted);display:block;margin-top:2px}
+.prow .mw{font-family:var(--mono);font-size:.9rem;text-align:right}
+.prow .arr{font-family:var(--mono);color:var(--faint);transition:transform .2s}
+@media (max-width:760px){.prow{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.prow .c3,.prow .arr{display:none}.prow .mw{grid-row:1;grid-column:2}}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(3,8,16,.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:71;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 22px) max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 32px) 24px;display:grid;gap:22px;align-content:start}
+.drawer.open{transform:none}
+.drawer .x{justify-self:end;font-family:var(--mono);font-size:.74rem;background:none;border:1px solid var(--line);color:var(--muted);padding:6px 10px;cursor:pointer;border-radius:2px}
+.drawer h3{font-size:1.7rem;letter-spacing:-.03em}
+.chain{display:grid;border:1px solid var(--line)}
+.chain div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:11px 14px;font-size:.88rem;position:relative}
+.chain div + div{border-top:1px solid var(--line2)}
+.chain dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.chain dd{margin:0;overflow-wrap:anywhere}
+.gens{display:grid;gap:10px}
+.gen{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;font-size:.86rem;align-items:baseline}
+.gen i{width:8px;height:8px;display:block}
+.gen .mwv{font-family:var(--mono);font-size:.82rem}
+.sec{display:grid;gap:8px}
+
+/* method */
+.method{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+@media (max-width:900px){.method{grid-template-columns:minmax(0,1fr)}}
+.formula{font-family:var(--mono);font-size:.82rem;line-height:1.8;border:1px solid var(--line);background:var(--bg2);padding:18px 20px;overflow-x:auto;white-space:pre;color:#C9D5E6}
+.calc{border:1px solid var(--line);background:var(--bg2);padding:24px;display:grid;gap:16px}
+.calc label{display:grid;gap:6px;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.calc input,.calc select{font-family:var(--mono);font-size:.9rem;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;text-transform:none;letter-spacing:0}
+.calc input[type=range]{padding:0;accent-color:var(--accent)}
+.calc .out{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px}
+.calc .out .v{font-size:2.4rem;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+ol.steps-list{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+ol.steps-list li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;font-size:.92rem}
+ol.steps-list li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:.74rem;color:var(--accent);padding-top:3px}
+
+/* sources/updates */
+.twocol{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+@media (max-width:900px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.log{display:grid;gap:0;border-top:1px solid var(--line)}
+.log article{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.log ul{margin:0;padding-left:18px;font-size:.88rem;color:#C3CEDD;display:grid;gap:4px}
+.srcs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-height:640px;overflow-y:auto}
+.srcs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:.86rem}
+.srcs .id{font-family:var(--mono);font-size:.72rem;color:var(--faint);padding-top:2px}
+.srcs li.hit{background:var(--accent-dim)}
+.meta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.meta3 div{padding:14px 14px 14px 0;display:grid;gap:4px}
+.meta3 div + div{padding-left:14px;border-left:1px solid var(--line)}
+.meta3 .v{font-size:1.05rem;font-weight:500}
+
+footer{padding-block:48px 64px;color:var(--muted);font-size:.84rem}
+footer .wrap{display:grid;gap:14px}
+footer .credits{font-family:var(--mono);font-size:.7rem;color:var(--faint);line-height:1.7}
+.loading{font-family:var(--mono);font-size:.8rem;color:var(--faint);padding:40px 0}
+</style>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Southern Power Ledger, back to top">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L6 20 M11 2 L16 20 M6.7 8 H15.3 M5.4 13.5 H16.6" stroke="var(--accent)" stroke-width="1.6" fill="none" stroke-linecap="square"/></svg>
+      <span>Southern Power Ledger</span>
+    </a>
+    <div class="links" id="links">
+      <a href="#map">Map</a><a href="#power">What's powering it</a><a href="#who-pays">Who pays</a><a href="#pipeline">Announced vs. built</a><a href="#projects">All projects</a><a href="#emissions">Method</a><a href="#sources">Sources</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="photo" id="heroPhoto"></div>
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="kicker"><span class="live"><i></i><span id="upd">Live tracker · 13 states</span></span></div>
+    <h1>Who is powering the South's data centers, and <em>who pays</em> for it?</h1>
+    <p class="sub">In the South, the decisions that shape data center power are made by state utility commissions and utility planners. We follow every major project from campus to utility to regulator to the case where it is decided, and track the power plants being built to run it.</p>
+    <div class="cta"><a class="btn primary" href="#map">Explore the map ↓</a><a class="btn" href="#pipeline">Announced vs. built</a></div>
+    <div class="stats" id="stats">
+      <div class="stat"><span class="v">—</span><span class="l">new gas generation approved or being built for data center demand</span></div>
+      <div class="stat"><span class="v">—</span><span class="l">more gas proposed, not yet approved</span></div>
+      <div class="stat"><span class="v">—</span><span class="l">data center projects tracked</span></div>
+      <div class="stat"><span class="v">—</span><span class="l">estimated CO₂ a year from approved fossil plants</span></div>
+    </div>
+  </div>
+</header>
+<div class="ticker" aria-label="Latest developments"><div class="track" id="ticker"><span>Loading latest developments…</span></div></div>
+
+<section class="chapter" id="map">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><span class="num">01 / The decision makers</span><h2>Every project, every regulator</h2></div>
+      <p>Dots are data center campuses, sized by power demand and colored by how far along they are. Select a dot for its utility, regulator and case. Select a state to see how decisions get made there. States marked in amber work differently from the usual utility-commission model.</p>
+    </div>
+    <div class="mapgrid rv" id="mapgrid"><div class="loading">Loading map…</div></div>
+  </div>
+</section>
+
+<div class="band" aria-label="Photo: transmission tower in Norris, Tennessee">
+  <div class="ph" data-par style="background-image:url('img/tower.webp')"></div>
+  <div class="wrap"><div class="big" id="bandGas">—<small>of new gas generation tied to data center demand is already approved or under construction in the states we track.</small></div></div>
+  <span class="credit">Photo: David Ratledge, CC BY 4.0 · Norris, Tennessee</span>
+</div>
+
+<section class="chapter" id="power">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><span class="num">02 / The ledger</span><h2>What's powering it</h2></div>
+      <p>Every power plant built or proposed to serve these projects, plus utility-wide builds that regulators approved largely because of data center demand. Emissions are rough CO₂ estimates; see the <a href="#emissions">method</a>.</p>
+    </div>
+    <div class="fuelgrid">
+      <div class="rv" id="powerFigs"></div>
+      <div class="rv"><div class="label" style="margin-bottom:18px">Megawatts by fuel</div><div class="hbars" id="hbars"></div>
+        <div class="legend" style="margin-top:18px"><span><i style="background:var(--ink)"></i>Approved, building or operating</span><span><i style="background:var(--ink);opacity:.3"></i>Proposed</span></div></div>
+    </div>
+    <div class="filters" id="gFilters"></div>
+    <div class="tablewrap rv"><table id="ledger"></table></div>
+    <p class="small muted" style="margin-top:12px">"n/d" means not disclosed. Grid purchases aren't estimated because their fuel mix changes hour to hour. Existing plants shown for context are excluded from totals.</p>
+  </div>
+</section>
+
+<div class="band" aria-label="Photo: aerial view of a combined-cycle gas power plant">
+  <div class="ph" data-par style="background-image:url('img/gasplant.webp')"></div>
+  <div class="wrap"><div class="big" id="bandYears">30+ yrs<small>is how long a new gas plant is typically paid off. Most data center contracts in the South run 14 to 15 years.</small></div></div>
+  <span class="credit">Photo: Ken Lund, CC BY-SA 2.0 · Minooka Combined Cycle Plant (cropped)</span>
+</div>
+
+<section class="chapter" id="who-pays">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><span class="num">03 / Ratepayer protection</span><h2>Who pays if a data center leaves?</h2></div>
+      <p>When a utility builds for one huge customer, everyone else can be left with the bill if that customer shrinks or walks away. Large-load rules try to prevent that. Here they are compared on the same four terms.</p>
+    </div>
+    <div class="terms rv">
+      <div><span class="label">Contract length</span><p class="small">How long the customer must stay.</p></div>
+      <div><span class="label">Minimum bill</span><p class="small">A floor paid even if the customer uses less than it reserved.</p></div>
+      <div><span class="label">Collateral</span><p class="small">Money or guarantees posted up front.</p></div>
+      <div><span class="label">Exit fees</span><p class="small">What's owed for leaving early.</p></div>
+    </div>
+    <div class="filters" id="tFilters"></div>
+    <div class="tablewrap rv"><table class="tariff" id="tariffs"></table></div>
+    <p class="small muted measure" style="margin-top:14px">Italic gray cells are confidential, pending or not in any public summary we found. In several states the actual contracts are redacted, or confidential by law.</p>
+  </div>
+</section>
+
+<section class="chapter" id="pipeline">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><span class="num">04 / Reality check</span><h2>Announced vs. contracted vs. built</h2></div>
+      <p>Utility forecasts rest on requests to connect, and most requests never become signed deals. Scroll through each utility to compare what it has been asked for, what's signed, and what's actually running.</p>
+    </div>
+    <div class="scrolly">
+      <div class="steps" id="steps"></div>
+      <div class="sticky" id="stickyViz"></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="projects">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><span class="num">05 / Index</span><h2>All projects</h2></div>
+      <p>The full list. Select any row for its decision chain, its power sources and who pays.</p>
+    </div>
+    <div class="filters" id="pFilters"></div>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<section class="chapter" id="emissions">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><span class="num">06 / Method</span><h2>How we estimate emissions</h2></div>
+      <p>Utilities rarely publish expected emissions for plants built to serve data centers. We estimate annual CO₂ from three public facts: plant size, technology, and how often plants like it typically run. Read results as order-of-magnitude.</p>
+    </div>
+    <div class="method" id="method"></div>
+  </div>
+</section>
+
+<section class="chapter" id="sources">
+  <div class="wrap">
+    <div class="chead rv">
+      <div><span class="num">07 / Receipts</span><h2>Sources &amp; updates</h2></div>
+      <p>Small numbered tags across the site point here. Sources include regulators, utilities, companies, newsrooms and advocacy groups; contested claims are attributed to whoever made them. The site is re-checked every month.</p>
+    </div>
+    <div class="twocol" id="srcwrap"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">Southern Power Ledger</b> is an independent, non-partisan explainer for the public. Figures come from public filings, company announcements and news reporting, and each one links to its source.</p>
+    <p class="credits" id="credits"></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Project details"></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function(){
+document.documentElement.classList.add("js");
+const STAGES=[["announced","Announced"],["contracted","Contracted"],["construction","Under construction"],["operating","Operating"],["cancelled","Cancelled"]];
+const SL=Object.fromEntries(STAGES);
+const GSTAT={proposed:"Proposed",approved:"Approved",construction:"Under construction",operating:"Operating"};
+const GCLS={proposed:"announced",approved:"contracted",construction:"construction",operating:"operating"};
+let D=null,GEO=null;
+const ui={state:"LA",stages:new Set(STAGES.map(s=>s[0])),g:{state:"all",fuel:"all",status:"all"},t:"all",p:{state:"all",stage:"all"},step:0};
+try{const s=JSON.parse(localStorage.getItem("spl2")||"{}");if(s.state)ui.state=s.state}catch(e){}
+const save=()=>{try{localStorage.setItem("spl2",JSON.stringify({state:ui.state}))}catch(e){}};
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"#sources";
+const fmt=n=>n==null?"—":n.toLocaleString("en-US",{maximumFractionDigits:1});
+const gw=mw=>mw==null?"—":(mw>=1000?(mw/1000).toLocaleString("en-US",{maximumFractionDigits:1})+" GW":mw.toLocaleString("en-US")+" MW");
+const gwN=mw=>(mw/1000).toLocaleString("en-US",{maximumFractionDigits:1});
+const stName=c=>(D.states.find(s=>s.code===c)||{}).name||c;
+const st=k=>`<span class="st st-${k}">${esc(SL[k]||k)}</span>`;
+const cites=ids=>(ids||[]).filter(id=>D.sources[id]).map(id=>`<a class="cite" href="#sources" data-src="${esc(id)}" title="${esc(D.sources[id].p+": "+D.sources[id].t)}">${esc(id.slice(1))}</a>`).join("");
+const fcol=f=>`var(--f-${(D.fuels[f]||{}).color||"grid"})`;
+const flabel=f=>(D.fuels[f]||{}).label||f;
+const co2=g=>{const f=D.fuels[g.fuel];if(!f||f.lbPerMWh==null||g.mw==null)return null;return g.mw*8760*f.cf*f.lbPerMWh/2204.62};
+const mt=t=>t==null?"—":(t/1e6).toLocaleString("en-US",{maximumFractionDigits:2});
+const fossil=f=>/^gas|diesel/.test(f);
+const counted=g=>!g.existing;
+const niceDate=s=>{const d=new Date(s+"T12:00:00");return isNaN(d)?s:d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+const $=id=>document.getElementById(id);
+
+/* ---------- hero canvas: a slow-moving grid with current pulses ---------- */
+function heroGrid(){
+  const c=$("grid"),x=c.getContext("2d");let w,h,dpr,nodes=[],edges=[],pulses=[],run=true,raf;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function build(){
+    dpr=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    nodes=[];edges=[];const step=Math.max(70,w/16);let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+    for(let gx=0;gx<w+step;gx+=step)for(let gy=0;gy<h+step;gy+=step){if(rnd()<.62)nodes.push({x:gx+(rnd()-.5)*step*.5,y:gy+(rnd()-.5)*step*.5,r:rnd()})}
+    nodes.forEach((a,i)=>nodes.forEach((b,j)=>{if(j<=i)return;const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<step*1.25&&rnd()<.55)edges.push([a,b,d])}));
+    pulses=Array.from({length:Math.round(edges.length/9)},()=>({e:edges[Math.floor(Math.random()*edges.length)],t:Math.random(),s:.002+Math.random()*.004}));
+  }
+  function draw(){
+    x.clearRect(0,0,w,h);
+    x.lineWidth=1;x.strokeStyle="rgba(120,160,220,.10)";x.beginPath();edges.forEach(([a,b])=>{x.moveTo(a.x,a.y);x.lineTo(b.x,b.y)});x.stroke();
+    nodes.forEach(n=>{x.fillStyle=n.r>.9?"rgba(90,162,255,.7)":"rgba(150,180,220,.22)";x.fillRect(n.x-1,n.y-1,2,2)});
+    pulses.forEach(p=>{const [a,b]=p.e;const px=a.x+(b.x-a.x)*p.t,py=a.y+(b.y-a.y)*p.t;const g=x.createRadialGradient(px,py,0,px,py,10);g.addColorStop(0,"rgba(120,185,255,.9)");g.addColorStop(1,"rgba(90,162,255,0)");x.fillStyle=g;x.fillRect(px-10,py-10,20,20);
+      if(!reduce){p.t+=p.s;if(p.t>1){p.e=edges[Math.floor(Math.random()*edges.length)];p.t=0}}});
+    if(run&&!reduce)raf=requestAnimationFrame(draw);
+  }
+  build();draw();
+  addEventListener("resize",()=>{build();if(reduce)draw()});
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;draw()}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(c);
+}
+
+/* ---------- hero numbers + ticker ---------- */
+function hero(){
+  const g=D.generation.filter(counted);
+  const firm=g.filter(x=>fossil(x.fuel)&&x.status!=="proposed").reduce((a,x)=>a+(x.mw||0),0);
+  const prop=g.filter(x=>fossil(x.fuel)&&x.status==="proposed").reduce((a,x)=>a+(x.mw||0),0);
+  const c=g.filter(x=>x.status!=="proposed").reduce((a,x)=>a+(co2(x)||0),0);
+  const live=D.facilities.filter(f=>f.stage!=="cancelled").length;
+  const v=[[gwN(firm),"GW"],[gwN(prop),"GW"],[String(live),`in ${D.states.length} states`],[mt(c),"Mt/yr"]];
+  [...$("stats").children].forEach((el,i)=>{el.querySelector(".v").innerHTML=`${esc(v[i][0])}<small>${esc(v[i][1])}</small>`});
+  $("upd").textContent=`Live tracker · updated ${niceDate(D.meta.lastUpdated)}`;
+  $("bandGas").firstChild.textContent=gwN(firm)+" GW";
+  const items=[
+    ["GA","Democrats win a 3–2 majority on Georgia's PSC, effective Jan 1, 2027, a year after it certified ~10 GW for data centers"],
+    ["NC","Duke Energy settles data center terms: minimum bills of 75%, long contracts"],
+    ["TX","Texas finalizes SB 6 rules for loads of 75 MW and up"],
+    ["LA","Entergy seeks seven more gas plants (5.3 GW) for Meta's Hyperion"],
+    ["FL","Palm Beach County rejects Project Tango and pauses data centers of 50 MW+"],
+    ["KY","Meta named behind 2,000-acre Mason County campus"],
+    ["VA","Dominion reports 54.9 GW of data center capacity in contracting stages"],
+    ["TN","TVA's new data center rate takes effect for loads over 5 MW"]];
+  const one=items.map(i=>`<span><b>${esc(i[0])}</b>${esc(i[1])}</span>`).join("");
+  $("ticker").innerHTML=one+one;
+}
+
+/* ---------- map ---------- */
+function mapChapter(){
+  const box=$("mapgrid");
+  box.innerHTML=`<div class="mapbox"><div class="maptools" id="stageTg" role="group" aria-label="Show stages">${STAGES.map(([k,l])=>`<button class="tg" data-tg="${k}" aria-pressed="${ui.stages.has(k)}"><i style="background:var(--st-${k})"></i>${l}</button>`).join("")}</div><div id="svgwrap" style="position:relative"></div></div><div class="statepanel" id="statepanel"></div><div class="statebar" id="statebar" role="group" aria-label="Choose a state"></div>`;
+  drawMap();stateBar();statePanel();
+}
+let proj=null;
+function drawMap(){
+  const W=960,H=620,wrap=$("svgwrap");
+  const south={type:"FeatureCollection",features:GEO.features.filter(f=>f.properties.code)};
+  proj=d3.geoConicConformal().parallels([29.5,45.5]).rotate([90,0]).fitExtent([[18,18],[W-18,H-40]],south);
+  const path=d3.geoPath(proj);
+  const r=mw=>mw?Math.max(4,Math.sqrt(mw)/2.4):4;
+  const facs=D.facilities.filter(f=>f.lat!=null&&ui.stages.has(f.stage)).sort((a,b)=>(b.loadMW||0)-(a.loadMW||0));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of data center projects in the U.S. South">`;
+  s+=`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  GEO.features.forEach(f=>{const c=f.properties.code;s+=`<path class="state-shape${c?" south":""}${c===ui.state?" sel":""}" d="${path(f)}" ${c?`data-state="${c}"`:""}><title>${esc(f.properties.name)}</title></path>`});
+  GEO.features.filter(f=>f.properties.code).forEach(f=>{const [cx,cy]=path.centroid(f);const adj={FL:[18,10],LA:[-14,-4],KY:[10,4],VA:[16,6],TX:[10,0],NC:[14,2],SC:[4,4],TN:[0,2],MS:[0,-24],AL:[0,-30],GA:[6,-26],AR:[0,-12],OK:[20,4]}[f.properties.code]||[0,0];s+=`<text class="state-lbl" x="${cx+adj[0]}" y="${cy+adj[1]}" text-anchor="middle">${f.properties.code}</text>`});
+  facs.forEach(f=>{const p=proj([f.lon,f.lat]);if(!p)return;const rr=r(f.loadMW);const col=`var(--st-${f.stage})`;const hollow=f.stage==="announced"||f.stage==="cancelled";
+    if(f.stage==="construction"||f.stage==="contracted")s+=`<circle class="dot-ring" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rr.toFixed(1)}" stroke="${col}" stroke-width="1"/>`;
+    s+=`<circle class="dot" data-fac="${esc(f.id)}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rr.toFixed(1)}" fill="${hollow?"rgba(6,13,24,.55)":col}" fill-opacity="${hollow?1:.78}" stroke="${col}" stroke-width="${hollow?1.6:1}" tabindex="0" role="button" aria-label="${esc(f.name)}, ${esc(SL[f.stage])}${f.loadMW?", "+gw(f.loadMW):""}"></circle>`});
+  s+=`</svg>`;
+  wrap.innerHTML=s+`<div class="tip" id="tip" hidden></div><span class="mapnote">Locations approximate · ${facs.length} shown</span><span class="sizekey"><span><i style="width:${2*r(500)}px;height:${2*r(500)}px"></i>500 MW</span><span><i style="width:${2*r(2000)}px;height:${2*r(2000)}px"></i>2 GW</span><span><i style="width:${2*r(7000)}px;height:${2*r(7000)}px"></i>7 GW</span></span>`;
+  const tip=$("tip"),svg=wrap.querySelector("svg");
+  wrap.querySelectorAll(".dot").forEach(el=>{
+    const f=D.facilities.find(x=>x.id===el.dataset.fac);
+    const show=()=>{const bb=svg.getBoundingClientRect(),k=bb.width/W;tip.hidden=false;tip.innerHTML=`<b>${esc(f.name)}</b><span class="muted">${esc(f.tenant)} · ${esc(f.state)}</span><div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px">${st(f.stage)}<span class="mono">${f.loadMW?gw(f.loadMW):"n/d"}</span></div>`;let tx=+el.getAttribute("cx")*k,ty=+el.getAttribute("cy")*k-(+el.getAttribute("r"))*k;tx=Math.min(Math.max(tx,130),bb.width-130);tip.style.left=tx+"px";tip.style.top=ty+"px"};
+    el.addEventListener("mouseenter",show);el.addEventListener("focus",show);
+    el.addEventListener("mouseleave",()=>tip.hidden=true);el.addEventListener("blur",()=>tip.hidden=true);
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDrawer(f.id)}});
+  });
+}
+function stateBar(){
+  $("statebar").innerHTML=D.states.map(s=>`<button data-state="${s.code}" aria-pressed="${s.code===ui.state}" class="${s.model==="different"?"diffmark":""}" title="${esc(s.name)}${s.model==="different"?": works differently":""}">${s.code}</button>`).join("");
+}
+function statePanel(){
+  const s=D.states.find(x=>x.code===ui.state)||D.states[0];
+  const fac=D.facilities.filter(f=>f.state===s.code),tar=D.tariffs.filter(t=>t.state===s.code);
+  $("statepanel").innerHTML=`<div><span class="label">${esc(s.grid)}</span><h3 style="margin-top:6px">${esc(s.name)}</h3></div>
+  <dl class="kv" style="margin:0">
+    <div><dt>Regulator</dt><dd><a href="${esc(safe(s.regUrl))}" target="_blank" rel="noopener">${esc(s.regulator)} ↗</a></dd></div>
+    <div><dt>Utilities</dt><dd>${s.utilities.map(esc).join("<br>")}</dd></div>
+    <div><dt>Tracked</dt><dd class="mono" style="font-size:.82rem">${fac.length} projects · ${tar.length} rate rules</dd></div>
+  </dl>
+  ${s.modelNote?`<div class="diff"><b>${s.model==="different"?"Works differently":"Worth knowing"}</b>${esc(s.modelNote)}</div>`:""}
+  <div class="sec"><span class="label">How decisions get made</span><p class="small">${esc(s.howDecided)}${cites(s.sources)}</p></div>
+  <div class="sec"><span class="label">What to watch</span><p class="small">${esc(s.watch)}</p></div>
+  ${fac.length?`<div class="sec"><span class="label">Projects</span>${fac.map(f=>`<a href="#" data-open="${esc(f.id)}" class="small" style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line2);color:var(--ink)"><span>${esc(f.name)}</span>${st(f.stage)}</a>`).join("")}</div>`:""}`;
+}
+
+/* ---------- drawer ---------- */
+let lastFocus=null;
+function openDrawer(id){
+  const f=D.facilities.find(x=>x.id===id);if(!f)return;
+  const gens=D.generation.filter(g=>g.serves.includes(f.id));
+  const sysg=D.generation.filter(g=>g.serves.includes("system:"+f.state)&&!g.serves.includes(f.id)&&counted(g));
+  const dr=$("drawer");lastFocus=document.activeElement;
+  dr.innerHTML=`<button class="x" id="dx">Close ✕</button>
+  <div style="display:grid;gap:10px"><span class="label">${esc(f.tenant)} · ${esc(f.place)}, ${esc(f.state)}</span><h3>${esc(f.name)}</h3>
+  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${st(f.stage)}<span class="mono" style="font-size:1.05rem">${f.loadMW?gw(f.loadMW):"Load not disclosed"}</span></div></div>
+  <p style="font-size:.95rem">${esc(f.summary)}${cites(f.sources)}</p>
+  ${f.loadNote?`<p class="small muted">${esc(f.loadNote)}</p>`:""}
+  <div class="sec"><span class="label">Decision chain</span><dl class="chain" style="margin:0">
+    <div><dt>Data center</dt><dd>${esc(f.name)}</dd></div>
+    <div><dt>Utility</dt><dd>${esc(f.utility)}</dd></div>
+    <div><dt>Regulator</dt><dd>${esc(f.regulator)}</dd></div>
+    <div><dt>Docket</dt><dd>${(f.dockets||[]).length?f.dockets.map(d=>`<a href="${esc(safe(d.url))}" target="_blank" rel="noopener">${esc(d.label)} ↗</a>`).join("<br>"):'<span class="gap">No public case</span>'}</dd></div>
+  </dl></div>
+  <div class="sec"><span class="label">What's powering it</span>${gens.length?`<div class="gens">${gens.map(g=>`<div class="gen"><i style="background:${fcol(g.fuel)}"></i><span>${esc(g.name)}<br><span class="muted small">${esc(flabel(g.fuel))} · ${esc(GSTAT[g.status])}${g.existing?" · existing":""}</span>${cites(g.sources)}</span><span class="mwv">${g.mw?gw(g.mw):"n/d"}</span></div>`).join("")}</div>`:'<p class="small gap">No dedicated generation reported.</p>'}
+  ${sysg.length?`<p class="small muted">Also on the ${esc(stName(f.state))} system: ${sysg.map(g=>esc(g.name)+" ("+gw(g.mw)+")").join("; ")}.</p>`:""}</div>
+  <div class="sec"><span class="label">Who pays</span><p class="small">${esc(f.whoPays)}</p></div>`;
+  dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("scrim").classList.add("open");$("dx").focus();
+}
+function closeDrawer(){const dr=$("drawer");dr.classList.remove("open");dr.setAttribute("aria-hidden","true");$("scrim").classList.remove("open");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+
+/* ---------- power ---------- */
+function power(){
+  const cnt=D.generation.filter(counted);
+  const fuels=Object.keys(D.fuels).filter(k=>cnt.some(g=>g.fuel===k&&g.mw));
+  const rows=fuels.map(k=>({k,firm:cnt.filter(g=>g.fuel===k&&g.status!=="proposed").reduce((a,g)=>a+(g.mw||0),0),prop:cnt.filter(g=>g.fuel===k&&g.status==="proposed").reduce((a,g)=>a+(g.mw||0),0)})).sort((a,b)=>(b.firm+b.prop)-(a.firm+a.prop));
+  const max=Math.max(...rows.map(r=>r.firm+r.prop),1);
+  $("hbars").innerHTML=rows.map(r=>`<div class="hbar"><span>${esc(flabel(r.k))}</span><span class="n">${gw(r.firm+r.prop)}</span><div class="t" title="${gw(r.firm)} approved or further · ${gw(r.prop)} proposed"><span style="width:${(r.firm/max*100).toFixed(2)}%;background:${fcol(r.k)}"></span><span style="width:${(r.prop/max*100).toFixed(2)}%;background:${fcol(r.k)};opacity:.32"></span></div></div>`).join("");
+  const gasAll=cnt.filter(g=>fossil(g.fuel)).reduce((a,g)=>a+(g.mw||0),0);
+  const clean=cnt.filter(g=>["solar","solar-storage","battery","nuclear"].includes(g.fuel)).reduce((a,g)=>a+(g.mw||0),0);
+  const c=cnt.filter(g=>g.status!=="proposed").reduce((a,g)=>a+(co2(g)||0),0);
+  $("powerFigs").innerHTML=`<div class="bigfig"><span class="label">Fossil generation tracked</span><span class="v">${gwN(gasAll)}<small>GW</small></span><span class="small muted">gas and diesel, approved and proposed</span></div>
+  <div class="bigfig"><span class="label">Solar, battery & nuclear</span><span class="v">${gwN(clean)}<small>GW</small></span><span class="small muted">in the same plans</span></div>
+  <div class="bigfig" style="border-bottom:1px solid var(--line)"><span class="label">Est. emissions, approved fossil</span><span class="v">${mt(c)}<small>Mt CO₂ / yr</small></span><span class="small muted">≈ ${Math.round(c/4.6/1e5)/10} million cars' worth</span></div>`;
+  const sel=(id,opts,val)=>`<select id="${id}">${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===val?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+  $("gFilters").innerHTML=sel("gState",[["all","All states"],...D.states.filter(s=>D.generation.some(g=>g.state===s.code)).map(s=>[s.code,s.name])],ui.g.state)+sel("gFuel",[["all","All fuels"],...Object.keys(D.fuels).filter(k=>D.generation.some(g=>g.fuel===k)).map(k=>[k,flabel(k)])],ui.g.fuel)+sel("gStatus",[["all","Any status"],...Object.entries(GSTAT)],ui.g.status)+`<span class="count" id="gCount"></span>`;
+  ledger();
+}
+function ledger(){
+  const list=D.generation.filter(g=>(ui.g.state==="all"||g.state===ui.g.state)&&(ui.g.fuel==="all"||g.fuel===ui.g.fuel)&&(ui.g.status==="all"||g.status===ui.g.status));
+  $("gCount").textContent=`${list.length} entries · ${gw(list.filter(counted).reduce((a,g)=>a+(g.mw||0),0))}`;
+  const serves=g=>g.serves.map(s=>s.startsWith("system:")?`${esc(stName(s.slice(7)))} system`:`<a href="#" data-open="${esc(s)}">${esc((D.facilities.find(f=>f.id===s)||{}).name||s)}</a>`).join(", ");
+  $("ledger").innerHTML=`<thead><tr><th>Plant</th><th>Serves</th><th>Fuel</th><th class="r">MW</th><th>Status</th><th>Online</th><th class="r">Mt CO₂/yr</th></tr></thead><tbody>${list.map(g=>{const e=co2(g);return `<tr>
+  <td style="min-width:240px"><span style="font-weight:550">${esc(g.name)}</span><br><span class="small muted">${esc(g.owner)} · ${esc(g.state)}</span>${g.note?`<br><span class="small muted">${esc(g.note)}</span>`:""}${cites(g.sources)}</td>
+  <td class="small" style="min-width:140px">${serves(g)}</td>
+  <td style="min-width:150px"><span class="sw" style="background:${fcol(g.fuel)}"></span>${esc(flabel(g.fuel))}</td>
+  <td class="r mono">${g.mw?fmt(g.mw):'<span class="gap">n/d</span>'}</td>
+  <td style="min-width:130px"><span class="st st-${GCLS[g.status]}">${GSTAT[g.status]}</span>${g.existing?'<br><span class="small muted">existing plant</span>':""}</td>
+  <td class="small mono" style="min-width:90px">${esc(g.year)}</td>
+  <td class="r mono">${e==null?'<span class="gap">—</span>':(e===0?"0":mt(e))}</td></tr>`}).join("")}</tbody>`;
+}
+
+/* ---------- who pays ---------- */
+function pays(){
+  $("tFilters").innerHTML=`<select id="tState"><option value="all">All states</option>${D.states.filter(s=>D.tariffs.some(t=>t.state===s.code)).map(s=>`<option value="${s.code}" ${ui.t===s.code?"selected":""}>${esc(s.name)}</option>`).join("")}</select><span class="count">${D.tariffs.length} rules · scroll sideways on small screens</span>`;
+  const F=[["status","Status"],["appliesTo","Applies to"],["term","Contract length"],["minBill","Minimum bill"],["collateral","Collateral"],["exit","Exit fees"],["transparency","What's public"]];
+  const isGap=v=>/^(not public|not specified|not detailed|not confirmed|pending|redacted|not set)/i.test(v||"");
+  const list=D.tariffs.filter(t=>ui.t==="all"||t.state===ui.t);
+  $("tariffs").innerHTML=`<thead><tr><th>Utility / rule</th>${F.map(f=>`<th>${f[1]}</th>`).join("")}</tr></thead><tbody>${list.map(t=>`<tr><td><span style="font-weight:550">${esc(t.utility)}</span><br><span class="small muted">${esc(t.name)} · ${esc(t.state)}</span>${cites(t.sources)}</td>${F.map(([k])=>k==="status"?`<td><span class="st st-${t.status==="approved"?"operating":"contracted"}">${t.status==="approved"?"In effect":"Pending"}</span><br><span class="small muted">${esc(t.statusNote)}</span></td>`:`<td>${isGap(t[k])?`<span class="gap">${esc(t[k])}</span>`:esc(t[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+
+/* ---------- pipeline scrolly ---------- */
+function pipeRows(p){return [[p.firstLabel||"Requested / pipeline",p.requested,"var(--st-announced)",.5],[p.contractedLabel||"Signed",p.contracted,"var(--st-contracted)",1],...(p.extra||[]).map(e=>[e.label,e.value,"var(--st-construction)",1]),["Operating",p.operating,"var(--st-operating)",1]]}
+function pipeViz(p,big){
+  const rows=pipeRows(p),max=Math.max(...rows.map(r=>r[1]||0),.0001);
+  const ratio=(p.requested&&p.contracted)?Math.round(p.contracted/p.requested*100):null;
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><span class="label">${esc(p.name)} · as of ${esc(p.asOf)}</span></div></div>
+  ${ratio!=null?`<div><span class="${big?"ratio":"ratio"}" style="${big?"":"font-size:2.6rem"}">${ratio}%</span><p class="small muted" style="margin-top:6px">signed ÷ ${p.firstLabel?"certified":"requested"}</p></div>`:`<div><span class="ratio" style="${big?"":"font-size:2.6rem"};color:var(--muted)">n/a</span><p class="small muted" style="margin-top:6px">no signed total reported</p></div>`}
+  <div class="frows">${rows.map(r=>`<div class="frow"><span>${esc(r[0])}</span><span class="val">${r[1]==null?"—":fmt(r[1])+" "+p.unit}</span><div class="bar">${r[1]==null?"":`<span style="width:${Math.max(r[1]/max*100,.8).toFixed(2)}%;background:${r[2]};opacity:${r[3]}"></span>`}</div></div>`).join("")}</div>`;
+}
+function pipeline(){
+  $("steps").innerHTML=D.pipeline.map((p,i)=>`<div class="step" data-step="${i}"><div class="inner"><span class="label">${String(i+1).padStart(2,"0")} / ${String(D.pipeline.length).padStart(2,"0")} · ${esc(p.state)}</span><h3 style="font-size:1.5rem">${esc(p.name)}</h3><p class="small muted">${esc(p.note)}${cites(p.sources)}</p><div class="mini">${pipeViz(p,false)}</div></div></div>`).join("")
+   +`<div class="step" style="min-height:40vh"><div class="inner" style="opacity:1"><span class="label">Project by project</span><p class="small">${STAGES.map(([k,l])=>{const n=D.facilities.filter(f=>f.stage===k);return `${st(k)} <span class="mono small">${n.length} · ${gw(n.reduce((a,f)=>a+(f.loadMW||0),0))}</span>`}).join("<br>")}</p></div></div>`;
+  const viz=$("stickyViz");const set=i=>{ui.step=i;viz.innerHTML=pipeViz(D.pipeline[i],true);document.querySelectorAll(".step[data-step]").forEach(s=>s.classList.toggle("on",+s.dataset.step===i))};
+  set(0);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.step;if(i!==ui.step)set(i)}}),{rootMargin:"-45% 0px -45% 0px"});
+  document.querySelectorAll(".step[data-step]").forEach(s=>io.observe(s));
+}
+
+/* ---------- projects index ---------- */
+function projects(){
+  $("pFilters").innerHTML=`<select id="pState"><option value="all">All states</option>${D.states.map(s=>`<option value="${s.code}" ${ui.p.state===s.code?"selected":""}>${esc(s.name)}</option>`).join("")}</select><select id="pStage"><option value="all">All stages</option>${STAGES.map(([k,l])=>`<option value="${k}" ${ui.p.stage===k?"selected":""}>${l}</option>`).join("")}</select><span class="count" id="pCount"></span>`;
+  plist();
+}
+function plist(){
+  const order={operating:0,construction:1,contracted:2,announced:3,cancelled:4};
+  const list=D.facilities.filter(f=>(ui.p.state==="all"||f.state===ui.p.state)&&(ui.p.stage==="all"||f.stage===ui.p.stage)).sort((a,b)=>(order[a.stage]-order[b.stage])||((b.loadMW||0)-(a.loadMW||0)));
+  $("pCount").textContent=`${list.length} shown`;
+  $("plist").innerHTML=list.map(f=>`<button class="prow" data-open="${esc(f.id)}"><span><span class="nm">${esc(f.name)}</span><span class="sub">${esc(f.tenant)}</span></span><span class="c2">${st(f.stage)}</span><span class="c3 small muted">${esc(f.place)}, ${esc(f.state)}<br><span style="color:var(--faint)">${esc(f.utility)}</span></span><span class="mw">${f.loadMW?gw(f.loadMW):'<span class="gap">n/d</span>'}</span><span class="arr">→</span></button>`).join("")||`<p class="muted" style="padding:20px 0">No projects match these filters.</p>`;
+}
+
+/* ---------- method ---------- */
+function method(){
+  const fk=Object.keys(D.fuels).filter(k=>fossil(k));const ex=2262*8760*.6*800/2204.62;
+  $("method").innerHTML=`<div style="display:grid;gap:28px">
+    <div class="formula">tonnes CO₂ / yr =
+   capacity (MW)
+ × 8,760 hours
+ × capacity factor
+ × emission rate (lb CO₂ / MWh)
+ ÷ 2,204.6 lb per tonne</div>
+    <ol class="steps-list">
+      <li><span><b>Size.</b> Nameplate megawatts from the filing or announcement.</span></li>
+      <li><span><b>How much it runs.</b> Combined-cycle gas 60%, peakers 15%, on-site turbines or engines feeding a data center 70%.${cites(["s95"])}</span></li>
+      <li><span><b>How dirty each MWh is.</b> Gas releases about 117 lb CO₂ per million Btu. Multiplied by each technology's heat rate, that gives 800 lb/MWh for combined-cycle, 1,150 for peakers, 1,100 for on-site turbines, 1,000 for engines and 1,600 for diesel.${cites(["s92","s93"])}</span></li>
+      <li><span><b>Context.</b> A typical car emits about 4.6 tonnes of CO₂ a year.${cites(["s94"])}</span></li>
+    </ol>
+    <div style="border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px"><span class="label">Worked example · Hyperion's first three gas units</span><p class="mono small" style="color:#C9D5E6">2,262 × 8,760 × 0.60 × 800 ÷ 2,204.6 ≈ ${(ex/1e6).toFixed(2)} Mt CO₂/yr</p><p class="small muted">Roughly ${Math.round(ex/4.6/1000).toLocaleString()} thousand cars' worth a year.${cites(["s6"])}</p></div>
+    <div style="display:grid;gap:8px"><span class="label">What this leaves out</span><p class="small muted">Methane leaks from gas supply; local air pollution such as NOx and fine particles; what a plant displaces on the grid; emissions from grid purchases. Where a filing doesn't say whether gas units are combined-cycle or peakers, we assume combined-cycle, the lower-emitting case.</p></div>
+  </div>
+  <div class="calc"><span class="label" style="color:var(--accent)">Calculator</span>
+    <label for="cMW">Plant size (MW)<input id="cMW" type="number" min="0" step="10" value="2262"></label>
+    <label for="cFuel">Technology<select id="cFuel">${fk.map(k=>`<option value="${k}" ${k==="gas-cc"?"selected":""}>${esc(D.fuels[k].label)}</option>`).join("")}</select></label>
+    <label for="cCF">Capacity factor · <span id="cCFv">60%</span><input id="cCF" type="range" min="5" max="95" step="5" value="60"></label>
+    <div class="out"><span class="label">Estimated emissions</span><span class="v" id="cOut">—</span><span class="small muted" id="cCars">—</span></div>
+  </div>`;
+  const mw=$("cMW"),fu=$("cFuel"),cf=$("cCF");
+  const run=()=>{const f=D.fuels[fu.value];const t=(+mw.value||0)*8760*(+cf.value/100)*f.lbPerMWh/2204.62;$("cCFv").textContent=cf.value+"%";$("cOut").textContent=(t/1e6).toLocaleString("en-US",{maximumFractionDigits:2})+" Mt CO₂/yr";$("cCars").textContent="≈ "+Math.round(t/4.6).toLocaleString()+" cars' worth a year"};
+  fu.addEventListener("change",()=>{cf.value=Math.round(D.fuels[fu.value].cf*100);run()});[mw,cf].forEach(e=>e.addEventListener("input",run));run();
+}
+
+/* ---------- sources & updates ---------- */
+function sources(){
+  const ids=Object.keys(D.sources).sort((a,b)=>+a.slice(1)-+b.slice(1));
+  $("srcwrap").innerHTML=`<div><div class="meta3"><div><span class="label">Last updated</span><span class="v">${esc(niceDate(D.meta.lastUpdated))}</span></div><div><span class="label">Next check</span><span class="v">${esc(niceDate(D.meta.nextCheck))}</span></div><div><span class="label">Cadence</span><span class="v">Monthly</span></div></div>
+    <div class="log">${D.changelog.map(c=>`<article><span class="label">${esc(niceDate(c.date))}</span><h3>${esc(c.title)}</h3><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></article>`).join("")}</div></div>
+  <div><div class="filters"><input id="sq" type="search" placeholder="Search ${ids.length} sources" aria-label="Search sources" style="flex:1;min-width:200px"></div>
+    <ol class="srcs" id="srcs">${ids.map(id=>{const s=D.sources[id];return `<li id="src-${esc(id)}" data-q="${esc((s.t+" "+s.p).toLowerCase())}"><span class="id">[${esc(id.slice(1))}]</span><span><a href="${esc(safe(s.u))}" target="_blank" rel="noopener">${esc(s.t)}</a><br><span class="small muted">${esc(s.p)} · ${esc(s.d)}</span></span></li>`}).join("")}</ol></div>`;
+  $("sq").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#srcs li").forEach(li=>li.hidden=q&&!li.dataset.q.includes(q))});
+  $("credits").innerHTML="Photos via Wikimedia Commons: "+(D.meta.photos||[]).filter(p=>!/nrel/.test(p.file)).map(p=>`<a href="${esc(safe(p.url))}" target="_blank" rel="noopener">${esc(p.title)}</a> by ${esc(p.author)} (${esc(p.license)})`).join(" · ")+". Map shapes: U.S. Census Bureau via us-atlas.";
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o){e.preventDefault();openDrawer(o.dataset.open);return}
+  const d=e.target.closest(".dot");if(d){openDrawer(d.dataset.fac);return}
+  const sb=e.target.closest("[data-state]");if(sb){ui.state=sb.dataset.state;save();drawMap();stateBar();statePanel();return}
+  const tg=e.target.closest("[data-tg]");if(tg){const k=tg.dataset.tg;ui.stages.has(k)?ui.stages.delete(k):ui.stages.add(k);if(!ui.stages.size)ui.stages.add(k);tg.parentNode.querySelectorAll("[data-tg]").forEach(b=>b.setAttribute("aria-pressed",ui.stages.has(b.dataset.tg)));drawMap();return}
+  const c=e.target.closest("[data-src]");if(c){if($("drawer").classList.contains("open"))closeDrawer();const li=$("src-"+c.dataset.src);if(li){e.preventDefault();$("sq").value="";document.querySelectorAll("#srcs li").forEach(x=>{x.hidden=false;x.classList.remove("hit")});li.classList.add("hit");$("sources").scrollIntoView({behavior:"smooth"});setTimeout(()=>li.scrollIntoView({block:"center",behavior:"smooth"}),500)}return}
+  if(e.target.id==="dx"||e.target.id==="scrim")closeDrawer();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classList.contains("open"))closeDrawer()});
+document.addEventListener("change",e=>{const id=e.target.id;
+  if(id==="gState"){ui.g.state=e.target.value;ledger()}else if(id==="gFuel"){ui.g.fuel=e.target.value;ledger()}else if(id==="gStatus"){ui.g.status=e.target.value;ledger()}
+  else if(id==="tState"){ui.t=e.target.value;pays()}else if(id==="pState"){ui.p.state=e.target.value;plist()}else if(id==="pStage"){ui.p.stage=e.target.value;plist()}});
+
+/* scroll: progress, scrollspy, parallax */
+function scrollFx(){
+  const prog=$("progress"),links=[...document.querySelectorAll("#links a")],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+  const pars=[...document.querySelectorAll("[data-par]")],heroP=$("heroPhoto");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let tick=false;
+  const upd=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`;
+    let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur));
+    if(!reduce){heroP.style.transform=`translateY(${Math.min(y*.25,200)}px)`;pars.forEach(p=>{const r=p.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;p.style.transform=`translateY(${(k*-60).toFixed(1)}px)`})}};
+  addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv,.hbars").forEach(el=>io.observe(el));
+}
+
+heroGrid();
+Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("geo.json").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([d,g])=>{
+  D=d;GEO=g;hero();
+  try{mapChapter()}catch(e){$("mapgrid").innerHTML=`<div class="loading">The map couldn't load. The project list below has everything on it.</div>`}
+  power();pays();pipeline();projects();method();sources();scrollFx();
+  if(location.hash&&location.hash.length>1){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
+}).catch(()=>{$("upd").textContent="Data unavailable. Refresh to try again";document.querySelectorAll(".loading").forEach(l=>l.textContent="The data didn't load. Refresh the page to try again.")});
+})();
+</script>
+
+</body>
+</html>
