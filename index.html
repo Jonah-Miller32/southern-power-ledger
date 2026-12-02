@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Who is powering the South's data centers, and who pays for it? A tracker of projects, regulators, power plants and large-load rate rules across 13 Southern states.">
+<meta name="description" content="Who is powering the South's data centers? A tracker of projects, regulators and power plants across 13 Southern states.">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>
-<title>Southern Power Ledger</title>
+<title>Who is Powering the South's Data Centers</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
@@ -289,7 +289,7 @@ footer .credits{font-family:var(--mono);font-size:.7rem;color:var(--faint);line-
       <span>Southern Power Ledger</span>
     </a>
     <div class="links" id="links">
-      <a href="#map">Map</a><a href="#power">What's powering it</a><a href="#who-pays">Who pays</a><a href="#pipeline">Announced vs. built</a><a href="#projects">All projects</a><a href="#emissions">Method</a><a href="#sources">Sources</a>
+      <a href="#map">Map</a><a href="#power">What's powering it</a><a href="#pipeline">Announced vs. built</a><a href="#projects">All projects</a><a href="#emissions">Method</a><a href="#sources">Sources</a>
     </div>
   </div>
   <div class="progress" id="progress"></div>
@@ -300,7 +300,7 @@ footer .credits{font-family:var(--mono);font-size:.7rem;color:var(--faint);line-
   <canvas id="grid" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="kicker"><span class="live"><i></i><span id="upd">Live tracker · 13 states</span></span></div>
-    <h1>Who is powering the South's data centers, and <em>who pays</em> for it?</h1>
+    <h1>Who is Powering the South's Data Centers</h1>
     <p class="sub">In the South, the decisions that shape data center power are made by state utility commissions and utility planners. We follow every major project from campus to utility to regulator to the case where it is decided, and track the power plants being built to run it.</p>
     <div class="cta"><a class="btn primary" href="#map">Explore the map ↓</a><a class="btn" href="#pipeline">Announced vs. built</a></div>
     <div class="stats" id="stats">
@@ -352,28 +352,10 @@ footer .credits{font-family:var(--mono);font-size:.7rem;color:var(--faint);line-
   <span class="credit">Photo: Ken Lund, CC BY-SA 2.0 · Minooka Combined Cycle Plant (cropped)</span>
 </div>
 
-<section class="chapter" id="who-pays">
-  <div class="wrap">
-    <div class="chead rv">
-      <div><span class="num">03 / Ratepayer protection</span><h2>Who pays if a data center leaves?</h2></div>
-      <p>When a utility builds for one huge customer, everyone else can be left with the bill if that customer shrinks or walks away. Large-load rules try to prevent that. Here they are compared on the same four terms.</p>
-    </div>
-    <div class="terms rv">
-      <div><span class="label">Contract length</span><p class="small">How long the customer must stay.</p></div>
-      <div><span class="label">Minimum bill</span><p class="small">A floor paid even if the customer uses less than it reserved.</p></div>
-      <div><span class="label">Collateral</span><p class="small">Money or guarantees posted up front.</p></div>
-      <div><span class="label">Exit fees</span><p class="small">What's owed for leaving early.</p></div>
-    </div>
-    <div class="filters" id="tFilters"></div>
-    <div class="tablewrap rv"><table class="tariff" id="tariffs"></table></div>
-    <p class="small muted measure" style="margin-top:14px">Italic gray cells are confidential, pending or not in any public summary we found. In several states the actual contracts are redacted, or confidential by law.</p>
-  </div>
-</section>
-
 <section class="chapter" id="pipeline">
   <div class="wrap">
     <div class="chead rv">
-      <div><span class="num">04 / Reality check</span><h2>Announced vs. contracted vs. built</h2></div>
+      <div><span class="num">03 / Reality check</span><h2>Announced vs. contracted vs. built</h2></div>
       <p>Utility forecasts rest on requests to connect, and most requests never become signed deals. Scroll through each utility to compare what it has been asked for, what's signed, and what's actually running.</p>
     </div>
     <div class="scrolly">
@@ -386,7 +368,7 @@ footer .credits{font-family:var(--mono);font-size:.7rem;color:var(--faint);line-
 <section class="chapter" id="projects">
   <div class="wrap">
     <div class="chead rv">
-      <div><span class="num">05 / Index</span><h2>All projects</h2></div>
+      <div><span class="num">04 / Index</span><h2>All projects</h2></div>
       <p>The full list. Select any row for its decision chain, its power sources and who pays.</p>
     </div>
     <div class="filters" id="pFilters"></div>
@@ -397,7 +379,7 @@ footer .credits{font-family:var(--mono);font-size:.7rem;color:var(--faint);line-
 <section class="chapter" id="emissions">
   <div class="wrap">
     <div class="chead rv">
-      <div><span class="num">06 / Method</span><h2>How we estimate emissions</h2></div>
+      <div><span class="num">05 / Method</span><h2>How we estimate emissions</h2></div>
       <p>Utilities rarely publish expected emissions for plants built to serve data centers. We estimate annual CO₂ from three public facts: plant size, technology, and how often plants like it typically run. Read results as order-of-magnitude.</p>
     </div>
     <div class="method" id="method"></div>
@@ -407,7 +389,7 @@ footer .credits{font-family:var(--mono);font-size:.7rem;color:var(--faint);line-
 <section class="chapter" id="sources">
   <div class="wrap">
     <div class="chead rv">
-      <div><span class="num">07 / Receipts</span><h2>Sources &amp; updates</h2></div>
+      <div><span class="num">06 / Receipts</span><h2>Sources &amp; updates</h2></div>
       <p>Small numbered tags across the site point here. Sources include regulators, utilities, companies, newsrooms and advocacy groups; contested claims are attributed to whoever made them. The site is re-checked every month.</p>
     </div>
     <div class="twocol" id="srcwrap"></div>
@@ -718,7 +700,7 @@ heroGrid();
 Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("geo.json").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([d,g])=>{
   D=d;GEO=g;hero();
   try{mapChapter()}catch(e){$("mapgrid").innerHTML=`<div class="loading">The map couldn't load. The project list below has everything on it.</div>`}
-  power();pays();pipeline();projects();method();sources();scrollFx();
+  power();pipeline();projects();method();sources();scrollFx();
   if(location.hash&&location.hash.length>1){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
 }).catch(()=>{$("upd").textContent="Data unavailable. Refresh to try again";document.querySelectorAll(".loading").forEach(l=>l.textContent="The data didn't load. Refresh the page to try again.")});
 })();
